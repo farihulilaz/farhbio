@@ -1,0 +1,965 @@
+<!DOCTYPE html>
+<html lang="id" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Farih Ulil Azam — Portofolio & Profil Pribadi</title>
+
+    <!-- Google Fonts: Plus Jakarta Sans & Playfair Display -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,500;0,600;0,700;1,500&family=Plus+Jakarta+Sans:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+
+    <!-- Tailwind CSS CDN -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: {
+                        sans: ['"Plus Jakarta Sans"', 'sans-serif'],
+                        serif: ['"Playfair Display"', 'serif'],
+                    },
+                    colors: {
+                        cream: '#F8FAF7',
+                        mint: {
+                            50: '#F1F7F3',
+                            100: '#E2EFE7',
+                            200: '#C5E0CE',
+                            300: '#9CC8AC',
+                            400: '#6EA885',
+                            500: '#4B8B66',
+                        },
+                        sage: {
+                            100: '#E7EFEA',
+                            200: '#D1DFD6',
+                            300: '#A9C3B3',
+                            500: '#5F846E',
+                            700: '#355442',
+                            900: '#1B3024',
+                        },
+                        forest: '#16291E',
+                    },
+                    boxShadow: {
+                        'soft': '0 10px 40px -10px rgba(27, 48, 36, 0.08)',
+                        'card': '0 4px 20px -2px rgba(27, 48, 36, 0.05)',
+                    }
+                }
+            }
+        }
+    </script>
+
+    <!-- Lucide Icons CDN -->
+    <script src="https://unpkg.com/lucide@latest"></script>
+
+    <!-- GSAP & ScrollTrigger CDN -->
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/ScrollTrigger.min.js"></script>
+
+    <!-- Lenis Smooth Scroll CDN -->
+    <script src="https://unpkg.com/lenis@1.1.14/dist/lenis.min.js"></script>
+
+    <style>
+        /* Pengaturan dasar untuk pengalaman scroll halus & estetika */
+        body {
+            background-color: #F8FAF7;
+            color: #16291E;
+            overflow-x: hidden;
+            -webkit-font-smoothing: antialiased;
+        }
+
+        /* Dekorasi pola titik lembut di latar belakang */
+        .bg-dot-pattern {
+            background-image: radial-gradient(#C5E0CE 1.2px, transparent 1.2px);
+            background-size: 28px 28px;
+        }
+
+        /* Glassmorphism ringan untuk Navbar */
+        .glass-nav {
+            background: rgba(248, 250, 247, 0.85);
+            backdrop-filter: blur(12px);
+            -webkit-backdrop-filter: blur(12px);
+            border-bottom: 1px solid rgba(197, 224, 206, 0.45);
+        }
+
+        /* Animasi lembut untuk elemen mengambang */
+        @keyframes floatSlow {
+            0%, 100% { transform: translateY(0px); }
+            50% { transform: translateY(-10px); }
+        }
+        .animate-float {
+            animation: floatSlow 6s ease-in-out infinite;
+        }
+
+        /* Custom scrollbar */
+        ::-webkit-scrollbar {
+            width: 8px;
+        }
+        ::-webkit-scrollbar-track {
+            background: #F1F7F3;
+        }
+        ::-webkit-scrollbar-thumb {
+            background: #A9C3B3;
+            border-radius: 999px;
+        }
+        ::-webkit-scrollbar-thumb:hover {
+            background: #5F846E;
+        }
+
+        /* Pastikan tab aktif terlihat jelas */
+        .tab-btn.active {
+            background-color: #1B3024;
+            color: #F8FAF7;
+            box-shadow: 0 4px 14px rgba(27, 48, 36, 0.18);
+        }
+    </style>
+</head>
+<body class="font-sans selection:bg-mint-200 selection:text-forest">
+
+    <!-- ======================== NAVBAR ======================== -->
+    <header id="navbar" class="fixed top-0 left-0 right-0 z-50 transition-all duration-300 glass-nav">
+        <div class="max-w-6xl mx-auto px-5 sm:px-8">
+            <div class="flex items-center justify-between h-16 sm:h-20">
+                <!-- Logo / Brand -->
+                <a href="#beranda" class="flex items-center gap-2.5 group">
+                    <span class="w-9 h-9 rounded-xl bg-sage-900 text-cream flex items-center justify-center font-serif font-bold text-lg shadow-sm group-hover:bg-mint-500 transition-colors">
+                        F
+                    </span>
+                    <span class="font-serif font-semibold text-xl tracking-tight text-sage-900">
+                        Farih<span class="text-mint-500">.</span>
+                    </span>
+                </a>
+
+                <!-- Desktop Menu -->
+                <nav class="hidden md:flex items-center gap-1 lg:gap-2">
+                    <a href="#beranda" class="px-3.5 py-2 rounded-full text-sm font-medium text-sage-700 hover:text-sage-900 hover:bg-mint-100/70 transition-all">Beranda</a>
+                    <a href="#tentang" class="px-3.5 py-2 rounded-full text-sm font-medium text-sage-700 hover:text-sage-900 hover:bg-mint-100/70 transition-all">Tentang</a>
+                    <a href="#pengalaman" class="px-3.5 py-2 rounded-full text-sm font-medium text-sage-700 hover:text-sage-900 hover:bg-mint-100/70 transition-all">Pengalaman</a>
+                    <a href="#prestasi" class="px-3.5 py-2 rounded-full text-sm font-medium text-sage-700 hover:text-sage-900 hover:bg-mint-100/70 transition-all">Prestasi</a>
+                    <a href="#minat" class="px-3.5 py-2 rounded-full text-sm font-medium text-sage-700 hover:text-sage-900 hover:bg-mint-100/70 transition-all">Minat</a>
+                    <a href="#kontak" class="ml-2 px-5 py-2.5 rounded-full text-sm font-semibold bg-sage-900 text-cream hover:bg-mint-500 transition-all shadow-sm">Kontak</a>
+                </nav>
+
+                <!-- Mobile Menu Toggle -->
+                <button id="mobile-menu-btn" aria-label="Buka menu navigasi" class="md:hidden p-2.5 rounded-xl bg-mint-100 text-sage-900 hover:bg-mint-200 transition-colors">
+                    <i data-lucide="menu" class="w-5 h-5"></i>
+                </button>
+            </div>
+        </div>
+
+        <!-- Mobile Dropdown Menu -->
+        <div id="mobile-menu" class="hidden md:hidden border-t border-mint-200/60 bg-cream/95 backdrop-blur-md">
+            <div class="px-5 py-4 flex flex-col gap-1.5">
+                <a href="#beranda" class="mobile-link px-4 py-2.5 rounded-xl text-sm font-medium text-sage-900 hover:bg-mint-100">Beranda</a>
+                <a href="#tentang" class="mobile-link px-4 py-2.5 rounded-xl text-sm font-medium text-sage-900 hover:bg-mint-100">Tentang Saya</a>
+                <a href="#pengalaman" class="mobile-link px-4 py-2.5 rounded-xl text-sm font-medium text-sage-900 hover:bg-mint-100">Pengalaman</a>
+                <a href="#prestasi" class="mobile-link px-4 py-2.5 rounded-xl text-sm font-medium text-sage-900 hover:bg-mint-100">Prestasi</a>
+                <a href="#minat" class="mobile-link px-4 py-2.5 rounded-xl text-sm font-medium text-sage-900 hover:bg-mint-100">Minat & Bakat</a>
+                <a href="#kontak" class="mobile-link mt-1 px-4 py-2.5 rounded-xl text-sm font-semibold bg-sage-900 text-cream text-center">Komentar & Sosial Media</a>
+            </div>
+        </div>
+    </header>
+
+    <!-- ======================== MAIN CONTENT ======================== -->
+    <main>
+        <!-- 1. HERO SECTION -->
+        <section id="beranda" class="relative pt-32 pb-20 sm:pt-40 sm:pb-28 overflow-hidden bg-dot-pattern">
+            <!-- Dekorasi blob pastel hijau lembut -->
+            <div class="parallax-blob absolute -top-24 -right-24 w-80 h-80 sm:w-[28rem] sm:h-[28rem] rounded-full bg-mint-200/50 blur-3xl pointer-events-none"></div>
+            <div class="parallax-blob absolute top-40 -left-24 w-72 h-72 sm:w-96 sm:h-96 rounded-full bg-sage-200/40 blur-3xl pointer-events-none"></div>
+
+            <div class="relative max-w-6xl mx-auto px-5 sm:px-8">
+                <div class="grid lg:grid-cols-12 gap-12 items-center">
+                    <!-- Teks Hero -->
+                    <div class="lg:col-span-7 text-center lg:text-left">
+                        <div class="hero-stagger inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-mint-100 border border-mint-200 text-sage-700 text-xs sm:text-sm font-medium mb-6 shadow-sm">
+                            <span class="w-2 h-2 rounded-full bg-mint-500 animate-pulse"></span>
+                            Assalamu'alaikum &amp; Selamat Datang!
+                        </div>
+
+                        <h1 class="hero-stagger font-serif text-4xl sm:text-5xl lg:text-6xl font-bold text-sage-900 leading-[1.15] tracking-tight mb-5">
+                            Saya <span class="text-mint-500 italic">Farih Ulil Azam</span>
+                        </h1>
+
+                        <p class="hero-stagger text-base sm:text-lg text-sage-700 leading-relaxed max-w-xl mx-auto lg:mx-0 mb-8">
+                            Pelajar kelas 9 di <strong class="text-sage-900 font-semibold">MTs Al-Ma'arif</strong> yang aktif, kreatif, dan berdedikasi tinggi. Berkomitmen untuk terus bertumbuh serta berprestasi di bidang <span class="underline decoration-mint-300 decoration-2 underline-offset-4">akademik</span> maupun <span class="underline decoration-mint-300 decoration-2 underline-offset-4">non-akademik</span>.
+                        </p>
+
+                        <!-- Badges kecil -->
+                        <div class="hero-stagger flex flex-wrap justify-center lg:justify-start gap-2.5 mb-9">
+                            <span class="inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-full bg-white border border-sage-200 text-xs font-medium text-sage-700 shadow-sm">
+                                <i data-lucide="graduation-cap" class="w-3.5 h-3.5 text-mint-500"></i>
+                                Kelas 9 &bull; MTs Al-Ma'arif
+                            </span>
+                            <span class="inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-full bg-white border border-sage-200 text-xs font-medium text-sage-700 shadow-sm">
+                                <i data-lucide="sparkles" class="w-3.5 h-3.5 text-mint-500"></i>
+                                Kreator &amp; Pelajar Berprestasi
+                            </span>
+                        </div>
+
+                        <!-- Tombol Ajakan (CTA) -->
+                        <div class="hero-stagger flex flex-col sm:flex-row items-center justify-center lg:justify-start gap-3.5">
+                            <a href="#tentang" class="w-full sm:w-auto inline-flex items-center justify-center gap-2 px-7 py-3.5 rounded-full bg-sage-900 text-cream font-semibold text-sm hover:bg-mint-500 transition-all shadow-soft hover:-translate-y-0.5">
+                                Kenali Saya Lebih Dekat
+                                <i data-lucide="arrow-down-right" class="w-4 h-4"></i>
+                            </a>
+                            <a href="#prestasi" class="w-full sm:w-auto inline-flex items-center justify-center gap-2 px-7 py-3.5 rounded-full bg-white border border-mint-300 text-sage-900 font-semibold text-sm hover:bg-mint-50 transition-all shadow-sm hover:-translate-y-0.5">
+                                <i data-lucide="trophy" class="w-4 h-4 text-mint-500"></i>
+                                Lihat Prestasi
+                            </a>
+                        </div>
+                    </div>
+
+                    <!-- Kartu Visual Estetik di Kanan -->
+                    <div class="lg:col-span-5 flex justify-center">
+                        <div class="hero-card relative w-full max-w-sm">
+                            <!-- Card belakang dekoratif -->
+                            <div class="absolute inset-0 bg-mint-200/70 rounded-[2rem] rotate-3 scale-95 transform"></div>
+
+                            <!-- Card utama -->
+                            <div class="relative bg-white/95 backdrop-blur-sm border border-mint-200 rounded-[2rem] p-6 sm:p-7 shadow-soft">
+                                <div class="w-full aspect-[4/3] rounded-2xl bg-gradient-to-br from-mint-100 via-sage-100 to-mint-200 flex flex-col items-center justify-center relative overflow-hidden mb-5">
+                                    <!-- Elemen geometris abstrak lembut -->
+                                    <div class="absolute -top-6 -right-6 w-24 h-24 rounded-full bg-white/40"></div>
+                                    <div class="absolute -bottom-8 -left-6 w-28 h-28 rounded-full bg-mint-300/30"></div>
+
+                                    <!-- Monogram / Avatar visual -->
+                                    <div class="w-20 h-20 rounded-2xl bg-sage-900 text-cream flex items-center justify-center shadow-lg mb-3 relative z-10 animate-float">
+                                        <span class="font-serif text-3xl font-bold tracking-wider">FA</span>
+                                    </div>
+                                    <span class="relative z-10 text-xs font-semibold tracking-widest uppercase text-sage-700 bg-white/70 px-3 py-1 rounded-full">
+                                        Portofolio Pelajar
+                                    </span>
+                                </div>
+
+                                <div class="flex items-center justify-between border-b border-mint-100 pb-4 mb-4">
+                                    <div>
+                                        <p class="text-xs text-sage-500 font-medium">Profil Singkat</p>
+                                        <p class="font-serif font-semibold text-lg text-sage-900">Farih Ulil Azam</p>
+                                    </div>
+                                    <span class="w-10 h-10 rounded-full bg-mint-100 text-mint-500 flex items-center justify-center">
+                                        <i data-lucide="award" class="w-5 h-5"></i>
+                                    </span>
+                                </div>
+
+                                <div class="grid grid-cols-2 gap-3 text-center">
+                                    <div class="bg-cream rounded-xl p-3 border border-mint-100">
+                                        <p class="font-serif font-bold text-xl text-sage-900">5 Smstr</p>
+                                        <p class="text-[11px] text-sage-500 font-medium mt-0.5">Juara 1 Akademik</p>
+                                    </div>
+                                    <div class="bg-cream rounded-xl p-3 border border-mint-100">
+                                        <p class="font-serif font-bold text-xl text-sage-900">2024/25</p>
+                                        <p class="text-[11px] text-sage-500 font-medium mt-0.5">Pengurus OSIS</p>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- 2. TENTANG SAYA -->
+        <section id="tentang" class="py-20 sm:py-24 bg-white border-y border-mint-100/80">
+            <div class="max-w-6xl mx-auto px-5 sm:px-8">
+                <div class="grid lg:grid-cols-12 gap-10 lg:gap-14 items-center">
+                    <!-- Penjelasan Profil -->
+                    <div class="lg:col-span-6 reveal-up">
+                        <span class="inline-block text-xs font-bold tracking-widest uppercase text-mint-500 mb-3">Tentang Saya</span>
+                        <h2 class="font-serif text-3xl sm:text-4xl font-bold text-sage-900 mb-5 leading-tight">
+                            Aktif Berkarya, Konsisten Berprestasi
+                        </h2>
+                        <p class="text-sage-700 leading-relaxed mb-4">
+                            Halo! Perkenalkan nama saya <strong class="text-sage-900">Farih Ulil Azam</strong>. Saat ini saya sedang menempuh pendidikan di kelas 9 di <strong class="text-sage-900">MTs Al-Ma'arif</strong>. Saya dikenal sebagai siswa yang aktif dalam berbagai kegiatan sekolah serta memiliki antusiasme tinggi untuk terus belajar hal-hal baru.
+                        </p>
+                        <p class="text-sage-700 leading-relaxed mb-6">
+                            Selain menjaga konsistensi di bidang akademik, saya juga memiliki jiwa kreatif di bidang visual, media digital, serta kecintaan yang mendalam pada seni dan kajian Al-Qur'an. Bagi saya, keseimbangan antara ilmu pengetahuan, kreativitas, dan nilai spiritual adalah kunci untuk berkembang menjadi pribadi yang bermanfaat.
+                        </p>
+
+                        <div class="flex items-center gap-3 text-sm font-medium text-sage-900 bg-mint-50 border border-mint-200/70 rounded-2xl p-4">
+                            <div class="w-9 h-9 rounded-xl bg-mint-200/70 text-sage-900 flex items-center justify-center shrink-0">
+                                <i data-lucide="compass" class="w-4 h-4"></i>
+                            </div>
+                            <span>"Terus belajar, berkarya dengan hati, dan memberi manfaat bagi lingkungan sekitar."</span>
+                        </div>
+                    </div>
+
+                    <!-- Highlight Cards (Statistik Ringkas) -->
+                    <div class="lg:col-span-6 grid grid-cols-2 gap-4 sm:gap-5">
+                        <div class="reveal-card bg-cream border border-mint-200/70 rounded-3xl p-6 shadow-card hover:-translate-y-1 transition-transform">
+                            <div class="w-11 h-11 rounded-2xl bg-mint-100 text-mint-500 flex items-center justify-center mb-4">
+                                <i data-lucide="school" class="w-5 h-5"></i>
+                            </div>
+                            <h3 class="font-serif text-2xl sm:text-3xl font-bold text-sage-900">Kelas 9</h3>
+                            <p class="text-sm text-sage-500 mt-1">MTs Al-Ma'arif</p>
+                        </div>
+
+                        <div class="reveal-card bg-sage-900 text-cream border border-sage-900 rounded-3xl p-6 shadow-soft hover:-translate-y-1 transition-transform">
+                            <div class="w-11 h-11 rounded-2xl bg-mint-500/30 text-mint-200 flex items-center justify-center mb-4">
+                                <i data-lucide="medal" class="w-5 h-5"></i>
+                            </div>
+                            <h3 class="font-serif text-2xl sm:text-3xl font-bold">5 Semester</h3>
+                            <p class="text-sm text-mint-200 mt-1">Juara 1 Akademik</p>
+                        </div>
+
+                        <div class="reveal-card bg-cream border border-mint-200/70 rounded-3xl p-6 shadow-card hover:-translate-y-1 transition-transform">
+                            <div class="w-11 h-11 rounded-2xl bg-mint-100 text-mint-500 flex items-center justify-center mb-4">
+                                <i data-lucide="camera" class="w-5 h-5"></i>
+                            </div>
+                            <h3 class="font-serif text-2xl sm:text-3xl font-bold text-sage-900">2024/2025</h3>
+                            <p class="text-sm text-sage-500 mt-1">Pengurus OSIS Kreatif</p>
+                        </div>
+
+                        <div class="reveal-card bg-cream border border-mint-200/70 rounded-3xl p-6 shadow-card hover:-translate-y-1 transition-transform">
+                            <div class="w-11 h-11 rounded-2xl bg-mint-100 text-mint-500 flex items-center justify-center mb-4">
+                                <i data-lucide="star" class="w-5 h-5"></i>
+                            </div>
+                            <h3 class="font-serif text-2xl sm:text-3xl font-bold text-sage-900">5+</h3>
+                            <p class="text-sm text-sage-500 mt-1">Pencapaian Non-Akademik</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- 3. PENGALAMAN ORGANISASI -->
+        <section id="pengalaman" class="py-20 sm:py-24 bg-cream">
+            <div class="max-w-5xl mx-auto px-5 sm:px-8">
+                <div class="text-center max-w-2xl mx-auto mb-12 reveal-up">
+                    <span class="inline-block text-xs font-bold tracking-widest uppercase text-mint-500 mb-3">Pengalaman Organisasi</span>
+                    <h2 class="font-serif text-3xl sm:text-4xl font-bold text-sage-900 mb-3">
+                        Jejak Kontribusi &amp; Kreativitas
+                    </h2>
+                    <p class="text-sage-700 text-sm sm:text-base">
+                        Pengalaman berorganisasi yang melatih kemampuan kerja tim, komunikasi visual, dan tanggung jawab.
+                    </p>
+                </div>
+
+                <!-- Timeline Card OSIS -->
+                <div class="reveal-up relative pl-6 sm:pl-10 border-l-2 border-mint-300">
+                    <!-- Titik Timeline -->
+                    <span class="absolute -left-[9px] top-6 w-4 h-4 rounded-full bg-sage-900 border-4 border-cream shadow-sm"></span>
+
+                    <div class="bg-white border border-mint-200 rounded-3xl p-6 sm:p-8 shadow-soft">
+                        <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3 mb-5 pb-5 border-b border-mint-100">
+                            <div>
+                                <div class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-mint-100 text-sage-900 text-xs font-semibold mb-2">
+                                    <i data-lucide="calendar" class="w-3.5 h-3.5 text-mint-500"></i>
+                                    Periode 2024 / 2025
+                                </div>
+                                <h3 class="font-serif text-2xl font-bold text-sage-900">OSIS MTs Al-Ma'arif</h3>
+                                <p class="text-mint-500 font-semibold text-sm mt-1">Divisi Kreatif &bull; Desainer, Editor &amp; Fotografer</p>
+                            </div>
+                            <div class="w-14 h-14 rounded-2xl bg-sage-900 text-cream flex items-center justify-center shrink-0">
+                                <i data-lucide="layers" class="w-7 h-7"></i>
+                            </div>
+                        </div>
+
+                        <p class="text-sage-700 leading-relaxed mb-6">
+                            Berperan aktif sebagai bagian dari tim kreatif OSIS dalam menghidupkan media informasi sekolah. Bertanggung jawab mengelola dokumentasi visual, menciptakan desain publikasi yang menarik, serta menyunting konten media agar pesan dan kegiatan sekolah tersampaikan dengan baik kepada seluruh warga madrasah.
+                        </p>
+
+                        <!-- Peran Rinci -->
+                        <div class="grid sm:grid-cols-3 gap-4">
+                            <div class="bg-mint-50/70 rounded-2xl p-4 border border-mint-100">
+                                <div class="flex items-center gap-2 text-sage-900 font-semibold text-sm mb-1.5">
+                                    <i data-lucide="palette" class="w-4 h-4 text-mint-500"></i>
+                                    Desainer
+                                </div>
+                                <p class="text-xs text-sage-700 leading-relaxed">Merancang poster, banner, dan materi publikasi visual untuk berbagai agenda sekolah.</p>
+                            </div>
+                            <div class="bg-mint-50/70 rounded-2xl p-4 border border-mint-100">
+                                <div class="flex items-center gap-2 text-sage-900 font-semibold text-sm mb-1.5">
+                                    <i data-lucide="sliders-horizontal" class="w-4 h-4 text-mint-500"></i>
+                                    Editor
+                                </div>
+                                <p class="text-xs text-sage-700 leading-relaxed">Menyunting foto dan video dokumentasi agar tampil rapi, estetis, dan siap dipublikasikan.</p>
+                            </div>
+                            <div class="bg-mint-50/70 rounded-2xl p-4 border border-mint-100">
+                                <div class="flex items-center gap-2 text-sage-900 font-semibold text-sm mb-1.5">
+                                    <i data-lucide="camera" class="w-4 h-4 text-mint-500"></i>
+                                    Fotografer
+                                </div>
+                                <p class="text-xs text-sage-700 leading-relaxed">Mengabadikan momen-momen penting dalam setiap acara dan kegiatan resmi OSIS.</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- 4. PRESTASI (AKADEMIK LEBIH DULU, LALU NON-AKADEMIK) -->
+        <section id="prestasi" class="py-20 sm:py-24 bg-white border-y border-mint-100/80">
+            <div class="max-w-6xl mx-auto px-5 sm:px-8">
+                <div class="text-center max-w-2xl mx-auto mb-10 reveal-up">
+                    <span class="inline-block text-xs font-bold tracking-widest uppercase text-mint-500 mb-3">Rekam Jejak Prestasi</span>
+                    <h2 class="font-serif text-3xl sm:text-4xl font-bold text-sage-900 mb-3">
+                        Pencapaian Akademik &amp; Non-Akademik
+                    </h2>
+                    <p class="text-sage-700 text-sm sm:text-base">
+                        Dikelompokkan secara terpisah agar mudah dilihat. Prestasi akademik disajikan terlebih dahulu sebagai fondasi utama.
+                    </p>
+                </div>
+
+                <!-- Tab Filter Interaktif -->
+                <div class="flex flex-wrap justify-center gap-2 mb-12 reveal-up">
+                    <button data-tab="semua" class="tab-btn active px-5 py-2.5 rounded-full text-sm font-semibold border border-mint-200 text-sage-700 transition-all">
+                        Semua Prestasi
+                    </button>
+                    <button data-tab="akademik" class="tab-btn px-5 py-2.5 rounded-full text-sm font-semibold border border-mint-200 bg-mint-50 text-sage-700 hover:bg-mint-100 transition-all">
+                        Akademik (Utama)
+                    </button>
+                    <button data-tab="non-akademik" class="tab-btn px-5 py-2.5 rounded-full text-sm font-semibold border border-mint-200 bg-mint-50 text-sage-700 hover:bg-mint-100 transition-all">
+                        Non-Akademik
+                    </button>
+                </div>
+
+                <!-- A. PRESTASI AKADEMIK (DITAMPILKAN LEBIH DULU) -->
+                <div id="section-akademik" class="prestasi-group mb-14">
+                    <div class="flex items-center gap-3 mb-6">
+                        <span class="w-10 h-10 rounded-xl bg-sage-900 text-cream flex items-center justify-center">
+                            <i data-lucide="book-open-check" class="w-5 h-5"></i>
+                        </span>
+                        <div>
+                            <h3 class="font-serif text-2xl font-bold text-sage-900">A. Prestasi Akademik</h3>
+                            <p class="text-xs text-sage-500">Konsistensi belajar dan capaian di MTs Al-Ma'arif</p>
+                        </div>
+                    </div>
+
+                    <div class="grid md:grid-cols-3 gap-5">
+                        <!-- Akademik 1 -->
+                        <div class="reveal-card group bg-gradient-to-br from-sage-900 to-sage-700 text-cream rounded-3xl p-6 shadow-soft flex flex-col justify-between">
+                            <div>
+                                <div class="flex items-center justify-between mb-4">
+                                    <span class="px-3 py-1 rounded-full bg-white/15 text-mint-100 text-xs font-semibold">Peringkat 1</span>
+                                    <i data-lucide="crown" class="w-6 h-6 text-mint-200"></i>
+                                </div>
+                                <h4 class="font-serif text-xl font-bold mb-2">Juara 1 Selama 5 Semester</h4>
+                                <p class="text-sm text-mint-100/90 leading-relaxed">
+                                    Meraih peringkat pertama secara konsisten selama 5 semester berturut-turut di MTs Al-Ma'arif.
+                                </p>
+                            </div>
+                            <div class="mt-6 pt-4 border-t border-white/15 text-xs text-mint-200 font-medium">
+                                MTs Al-Ma'arif
+                            </div>
+                        </div>
+
+                        <!-- Akademik 2 -->
+                        <div class="reveal-card bg-cream border border-mint-200 rounded-3xl p-6 shadow-card hover:border-mint-400 transition-all flex flex-col justify-between">
+                            <div>
+                                <div class="flex items-center justify-between mb-4">
+                                    <span class="px-3 py-1 rounded-full bg-mint-100 text-sage-900 text-xs font-semibold">Evaluasi</span>
+                                    <i data-lucide="trending-up" class="w-6 h-6 text-mint-500"></i>
+                                </div>
+                                <h4 class="font-serif text-xl font-bold text-sage-900 mb-2">Nilai Akademik yang Tinggi</h4>
+                                <p class="text-sm text-sage-700 leading-relaxed">
+                                    Mempertahankan capaian nilai evaluasi yang sangat baik dan stabil pada setiap semester.
+                                </p>
+                            </div>
+                            <div class="mt-6 pt-4 border-t border-mint-200/70 text-xs text-sage-500 font-medium">
+                                Capaian Belajar Stabil
+                            </div>
+                        </div>
+
+                        <!-- Akademik 3 -->
+                        <div class="reveal-card bg-cream border border-mint-200 rounded-3xl p-6 shadow-card hover:border-mint-400 transition-all flex flex-col justify-between">
+                            <div>
+                                <div class="flex items-center justify-between mb-4">
+                                    <span class="px-3 py-1 rounded-full bg-mint-100 text-sage-900 text-xs font-semibold">Partisipasi</span>
+                                    <i data-lucide="message-square-text" class="w-6 h-6 text-mint-500"></i>
+                                </div>
+                                <h4 class="font-serif text-xl font-bold text-sage-900 mb-2">Aktif di Berbagai Mata Pelajaran</h4>
+                                <p class="text-sm text-sage-700 leading-relaxed">
+                                    Berpartisipasi aktif dalam proses pembelajaran, tanya jawab, dan diskusi di berbagai mata pelajaran.
+                                </p>
+                            </div>
+                            <div class="mt-6 pt-4 border-t border-mint-200/70 text-xs text-sage-500 font-medium">
+                                Diskusi &amp; Keaktifan Kelas
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- B. PRESTASI & PENCAPAIAN NON-AKADEMIK -->
+                <div id="section-non-akademik" class="prestasi-group">
+                    <div class="flex items-center gap-3 mb-6">
+                        <span class="w-10 h-10 rounded-xl bg-mint-100 text-sage-900 flex items-center justify-center border border-mint-200">
+                            <i data-lucide="trophy" class="w-5 h-5 text-mint-500"></i>
+                        </span>
+                        <div>
+                            <h3 class="font-serif text-2xl font-bold text-sage-900">B. Prestasi &amp; Pencapaian Non-Akademik</h3>
+                            <p class="text-xs text-sage-500">Kejuaraan, wisuda, dan partisipasi seni Al-Qur'an</p>
+                        </div>
+                    </div>
+
+                    <div class="grid sm:grid-cols-2 lg:grid-cols-3 gap-5">
+                        <!-- Non-Akademik 1 -->
+                        <div class="reveal-card bg-cream border border-mint-200 rounded-3xl p-6 shadow-card hover:-translate-y-1 transition-all">
+                            <div class="flex items-center justify-between mb-4">
+                                <span class="px-3 py-1 rounded-full bg-sage-900 text-cream text-xs font-semibold">Juara 1 &bull; 2024</span>
+                                <i data-lucide="award" class="w-5 h-5 text-mint-500"></i>
+                            </div>
+                            <h4 class="font-serif text-lg font-bold text-sage-900 mb-2">Juara 1 Lomba Qiro'ah</h4>
+                            <p class="text-sm text-sage-700 leading-relaxed">MTQ Madrasah Diniyah Plus Nurul Huda pada tahun 2024.</p>
+                        </div>
+
+                        <!-- Non-Akademik 2 -->
+                        <div class="reveal-card bg-cream border border-mint-200 rounded-3xl p-6 shadow-card hover:-translate-y-1 transition-all">
+                            <div class="flex items-center justify-between mb-4">
+                                <span class="px-3 py-1 rounded-full bg-mint-200/80 text-sage-900 text-xs font-semibold">Wisuda &bull; 2024</span>
+                                <i data-lucide="graduation-cap" class="w-5 h-5 text-mint-500"></i>
+                            </div>
+                            <h4 class="font-serif text-lg font-bold text-sage-900 mb-2">Wisuda Binadzor</h4>
+                            <p class="text-sm text-sage-700 leading-relaxed">Mengikuti Wisuda Binadzor di MTQ Madrasah Diniyah Plus Nurul Huda (2024).</p>
+                        </div>
+
+                        <!-- Non-Akademik 3 -->
+                        <div class="reveal-card bg-cream border border-mint-200 rounded-3xl p-6 shadow-card hover:-translate-y-1 transition-all">
+                            <div class="flex items-center justify-between mb-4">
+                                <span class="px-3 py-1 rounded-full bg-sage-900 text-cream text-xs font-semibold">Juara 3 &bull; 2025</span>
+                                <i data-lucide="pen-tool" class="w-5 h-5 text-mint-500"></i>
+                            </div>
+                            <h4 class="font-serif text-lg font-bold text-sage-900 mb-2">Juara 3 Lomba Kaligrafi</h4>
+                            <p class="text-sm text-sage-700 leading-relaxed">MTQ Madrasah Diniyah Plus Nurul Huda pada tahun 2025.</p>
+                        </div>
+
+                        <!-- Non-Akademik 4 -->
+                        <div class="reveal-card bg-cream border border-mint-200 rounded-3xl p-6 shadow-card hover:-translate-y-1 transition-all">
+                            <div class="flex items-center justify-between mb-4">
+                                <span class="px-3 py-1 rounded-full bg-mint-100 text-sage-900 text-xs font-semibold">Peserta</span>
+                                <i data-lucide="mic" class="w-5 h-5 text-mint-500"></i>
+                            </div>
+                            <h4 class="font-serif text-lg font-bold text-sage-900 mb-2">Lomba Syarhil Qur'an</h4>
+                            <p class="text-sm text-sage-700 leading-relaxed">Peserta lomba Syarhil Qur'an di Madrasah Diniyah Plus Nurul Huda.</p>
+                        </div>
+
+                        <!-- Non-Akademik 5 -->
+                        <div class="reveal-card sm:col-span-2 lg:col-span-2 bg-mint-50 border border-mint-200 rounded-3xl p-6 shadow-card hover:-translate-y-1 transition-all flex flex-col sm:flex-row sm:items-center gap-4">
+                            <div class="w-12 h-12 rounded-2xl bg-white border border-mint-200 text-mint-500 flex items-center justify-center shrink-0">
+                                <i data-lucide="music" class="w-6 h-6"></i>
+                            </div>
+                            <div>
+                                <span class="inline-block px-3 py-0.5 rounded-full bg-white text-sage-900 text-xs font-semibold mb-1.5 border border-mint-200">Pengalaman Tampil</span>
+                                <h4 class="font-serif text-lg font-bold text-sage-900 mb-1">Pengisi Acara Qiro'ah</h4>
+                                <p class="text-sm text-sage-700 leading-relaxed">Berpartisipasi aktif menampilkan lantunan Qiro'ah pada berbagai acara dan kegiatan keagamaan maupun sekolah.</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- 5. MINAT & KETERTARIKAN -->
+        <section id="minat" class="py-20 sm:py-24 bg-cream">
+            <div class="max-w-6xl mx-auto px-5 sm:px-8">
+                <div class="text-center max-w-2xl mx-auto mb-12 reveal-up">
+                    <span class="inline-block text-xs font-bold tracking-widest uppercase text-mint-500 mb-3">Minat &amp; Ketertarikan</span>
+                    <h2 class="font-serif text-3xl sm:text-4xl font-bold text-sage-900 mb-3">
+                        Hal-Hal yang Saya Tekuni
+                    </h2>
+                    <p class="text-sage-700 text-sm sm:text-base">
+                        Bidang yang menjadi sumber semangat belajar, eksplorasi diri, dan kreativitas saya sehari-hari.
+                    </p>
+                </div>
+
+                <div class="grid sm:grid-cols-2 lg:grid-cols-4 gap-5">
+                    <!-- Minat 1 -->
+                    <div class="reveal-card bg-white border border-mint-200 rounded-3xl p-6 shadow-card hover:shadow-soft hover:-translate-y-1 transition-all">
+                        <div class="w-12 h-12 rounded-2xl bg-mint-100 text-mint-500 flex items-center justify-center mb-4">
+                            <i data-lucide="brain" class="w-6 h-6"></i>
+                        </div>
+                        <h3 class="font-serif text-lg font-bold text-sage-900 mb-2">Akademik &amp; Eksplorasi Ilmu</h3>
+                        <p class="text-sm text-sage-700 leading-relaxed">
+                            Antusias dalam mendalami berbagai mata pelajaran serta mengembangkan pola pikir yang kritis dan terstruktur.
+                        </p>
+                    </div>
+
+                    <!-- Minat 2 -->
+                    <div class="reveal-card bg-white border border-mint-200 rounded-3xl p-6 shadow-card hover:shadow-soft hover:-translate-y-1 transition-all">
+                        <div class="w-12 h-12 rounded-2xl bg-mint-100 text-mint-500 flex items-center justify-center mb-4">
+                            <i data-lucide="book-heart" class="w-6 h-6"></i>
+                        </div>
+                        <h3 class="font-serif text-lg font-bold text-sage-900 mb-2">Tahfidz &amp; Kajian Al-Qur'an</h3>
+                        <p class="text-sm text-sage-700 leading-relaxed">
+                            Memiliki minat besar dalam menghafal, memahami, dan melantunkan Al-Qur'an melalui Qiro'ah &amp; Syarhil Qur'an.
+                        </p>
+                    </div>
+
+                    <!-- Minat 3 -->
+                    <div class="reveal-card bg-white border border-mint-200 rounded-3xl p-6 shadow-card hover:shadow-soft hover:-translate-y-1 transition-all">
+                        <div class="w-12 h-12 rounded-2xl bg-mint-100 text-mint-500 flex items-center justify-center mb-4">
+                            <i data-lucide="aperture" class="w-6 h-6"></i>
+                        </div>
+                        <h3 class="font-serif text-lg font-bold text-sage-900 mb-2">Kreativitas Visual &amp; Media</h3>
+                        <p class="text-sm text-sage-700 leading-relaxed">
+                            Gemar berkarya melalui desain grafis, fotografi, serta penyuntingan (editing) konten digital yang informatif.
+                        </p>
+                    </div>
+
+                    <!-- Minat 4 -->
+                    <div class="reveal-card bg-white border border-mint-200 rounded-3xl p-6 shadow-card hover:shadow-soft hover:-translate-y-1 transition-all">
+                        <div class="w-12 h-12 rounded-2xl bg-mint-100 text-mint-500 flex items-center justify-center mb-4">
+                            <i data-lucide="feather" class="w-6 h-6"></i>
+                        </div>
+                        <h3 class="font-serif text-lg font-bold text-sage-900 mb-2">Seni Kaligrafi</h3>
+                        <p class="text-sm text-sage-700 leading-relaxed">
+                            Menekuni keindahan seni tulis Islam sebagai wujud perpaduan antara kreativitas visual dan nilai spiritual.
+                        </p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- 6. KATA PENUTUP & KUTIPAN MOTIVASI -->
+        <section class="py-20 sm:py-24 bg-sage-900 text-cream relative overflow-hidden">
+            <div class="absolute -top-20 -right-20 w-72 h-72 rounded-full bg-mint-500/20 blur-3xl pointer-events-none"></div>
+            <div class="absolute -bottom-20 -left-20 w-72 h-72 rounded-full bg-mint-300/10 blur-3xl pointer-events-none"></div>
+
+            <div class="relative max-w-4xl mx-auto px-5 sm:px-8 text-center reveal-up">
+                <i data-lucide="quote" class="w-10 h-10 text-mint-300/70 mx-auto mb-6"></i>
+                <blockquote class="font-serif text-2xl sm:text-3xl lg:text-4xl italic font-medium leading-snug mb-6 text-cream">
+                    "Keberhasilan bukanlah milik orang yang pintar semata, melainkan milik mereka yang senantiasa berusaha, konsisten belajar, dan terus berkarya dengan hati."
+                </blockquote>
+                <p class="text-sm font-semibold tracking-widest uppercase text-mint-200 mb-10">
+                    — Terinspirasi dari B.J. Habibie
+                </p>
+
+                <div class="h-px w-24 bg-mint-300/40 mx-auto mb-8"></div>
+
+                <p class="text-sm sm:text-base text-mint-100/90 max-w-2xl mx-auto leading-relaxed">
+                    Terima kasih sudah meluangkan waktu untuk mengenal saya lebih dekat. Semoga perjalanan, karya, dan pencapaian kecil ini dapat menjadi inspirasi untuk terus semangat belajar dan berbuat kebaikan.
+                </p>
+            </div>
+        </section>
+    </main>
+
+    <!-- ======================== FOOTER: KOMENTAR & SOSIAL MEDIA ======================== -->
+    <footer id="kontak" class="bg-mint-50 border-t border-mint-200/80 pt-20 pb-12">
+        <div class="max-w-6xl mx-auto px-5 sm:px-8">
+            <div class="grid lg:grid-cols-12 gap-12 mb-16">
+                <!-- Kotak Komentar Interaktif -->
+                <div class="lg:col-span-7 reveal-up">
+                    <span class="inline-block text-xs font-bold tracking-widest uppercase text-mint-500 mb-2">Ruang Interaksi</span>
+                    <h2 class="font-serif text-3xl font-bold text-sage-900 mb-2">Tinggalkan Komentar atau Pesan</h2>
+                    <p class="text-sm text-sage-700 mb-6">
+                        Punya kesan, saran, atau sekadar ingin menyapa? Tulis pesanmu di bawah ini.
+                        <span class="block text-xs text-sage-500 mt-1">*Catatan: Mohon tidak mencantumkan data pribadi yang bersifat sensitif (seperti nomor telepon atau alamat rumah).</span>
+                    </p>
+
+                    <form id="comment-form" class="bg-white border border-mint-200 rounded-3xl p-6 shadow-card mb-6">
+                        <div class="mb-4">
+                            <label for="comment-name" class="block text-xs font-semibold text-sage-900 mb-1.5">Nama Kamu</label>
+                            <input type="text" id="comment-name" required placeholder="Contoh: Teman Sekolah" class="w-full px-4 py-3 rounded-xl bg-cream border border-mint-200 text-sm text-sage-900 placeholder:text-sage-500/70 focus:outline-none focus:ring-2 focus:ring-mint-400 transition-all">
+                        </div>
+                        <div class="mb-4">
+                            <label for="comment-text" class="block text-xs font-semibold text-sage-900 mb-1.5">Pesan / Komentar</label>
+                            <textarea id="comment-text" rows="3" required placeholder="Tulis pesan atau dukungan positifmu di sini..." class="w-full px-4 py-3 rounded-xl bg-cream border border-mint-200 text-sm text-sage-900 placeholder:text-sage-500/70 focus:outline-none focus:ring-2 focus:ring-mint-400 transition-all resize-none"></textarea>
+                        </div>
+                        <div class="flex items-center justify-between gap-3">
+                            <span id="comment-feedback" class="text-xs font-medium text-mint-500 hidden">Pesan berhasil ditambahkan!</span>
+                            <button type="submit" class="ml-auto inline-flex items-center gap-2 px-6 py-2.5 rounded-full bg-sage-900 text-cream text-sm font-semibold hover:bg-mint-500 transition-all shadow-sm">
+                                <i data-lucide="send" class="w-4 h-4"></i>
+                                Kirim Pesan
+                            </button>
+                        </div>
+                    </form>
+
+                    <!-- Daftar Komentar -->
+                    <div>
+                        <h3 class="text-xs font-bold uppercase tracking-wider text-sage-500 mb-3 flex items-center gap-2">
+                            <i data-lucide="messages-square" class="w-4 h-4"></i>
+                            Pesan Terbaru (<span id="comment-count">0</span>)
+                        </h3>
+                        <div id="comments-list" class="space-y-3 max-h-72 overflow-y-auto pr-1">
+                            <!-- Komentar dirender oleh JavaScript -->
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Tautan Sosial Media -->
+                <div class="lg:col-span-5 reveal-up">
+                    <span class="inline-block text-xs font-bold tracking-widest uppercase text-mint-500 mb-2">Terhubung</span>
+                    <h2 class="font-serif text-3xl font-bold text-sage-900 mb-2">Sosial Media</h2>
+                    <p class="text-sm text-sage-700 mb-6">
+                        Ikuti aktivitas dan karya terbaru saya melalui platform berikut:
+                    </p>
+
+                    <div class="space-y-3.5">
+                        <!-- TikTok -->
+                        <a href="https://www.tiktok.com/@hirafazm_" target="_blank" rel="noopener noreferrer" class="group flex items-center justify-between p-4 rounded-2xl bg-white border border-mint-200 hover:border-sage-900 shadow-card transition-all hover:-translate-y-0.5">
+                            <div class="flex items-center gap-3.5">
+                                <div class="w-11 h-11 rounded-xl bg-mint-100 text-sage-900 group-hover:bg-sage-900 group-hover:text-cream flex items-center justify-center transition-colors">
+                                    <i data-lucide="music-2" class="w-5 h-5"></i>
+                                </div>
+                                <div>
+                                    <p class="text-xs font-medium text-sage-500">TikTok</p>
+                                    <p class="font-semibold text-sage-900">@hirafazm_</p>
+                                </div>
+                            </div>
+                            <i data-lucide="arrow-up-right" class="w-4 h-4 text-sage-500 group-hover:text-sage-900 transition-colors"></i>
+                        </a>
+
+                        <!-- Instagram -->
+                        <a href="https://www.instagram.com/frhulzaam" target="_blank" rel="noopener noreferrer" class="group flex items-center justify-between p-4 rounded-2xl bg-white border border-mint-200 hover:border-sage-900 shadow-card transition-all hover:-translate-y-0.5">
+                            <div class="flex items-center gap-3.5">
+                                <div class="w-11 h-11 rounded-xl bg-mint-100 text-sage-900 group-hover:bg-sage-900 group-hover:text-cream flex items-center justify-center transition-colors">
+                                    <i data-lucide="instagram" class="w-5 h-5"></i>
+                                </div>
+                                <div>
+                                    <p class="text-xs font-medium text-sage-500">Instagram</p>
+                                    <p class="font-semibold text-sage-900">@frhulzaam</p>
+                                </div>
+                            </div>
+                            <i data-lucide="arrow-up-right" class="w-4 h-4 text-sage-500 group-hover:text-sage-900 transition-colors"></i>
+                        </a>
+
+                        <!-- LinkedIn -->
+                        <a href="https://www.linkedin.com/search/results/all/?keywords=Farih%20Ulil%20Azam" target="_blank" rel="noopener noreferrer" class="group flex items-center justify-between p-4 rounded-2xl bg-white border border-mint-200 hover:border-sage-900 shadow-card transition-all hover:-translate-y-0.5">
+                            <div class="flex items-center gap-3.5">
+                                <div class="w-11 h-11 rounded-xl bg-mint-100 text-sage-900 group-hover:bg-sage-900 group-hover:text-cream flex items-center justify-center transition-colors">
+                                    <i data-lucide="linkedin" class="w-5 h-5"></i>
+                                </div>
+                                <div>
+                                    <p class="text-xs font-medium text-sage-500">LinkedIn</p>
+                                    <p class="font-semibold text-sage-900">Farih Ulil Azam</p>
+                                </div>
+                            </div>
+                            <i data-lucide="arrow-up-right" class="w-4 h-4 text-sage-500 group-hover:text-sage-900 transition-colors"></i>
+                        </a>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Copyright -->
+            <div class="pt-8 border-t border-mint-200/80 flex flex-col sm:flex-row items-center justify-between gap-4 text-xs text-sage-500">
+                <p>&copy; 2026 Farih Ulil Azam. Dibuat dengan penuh kreativitas.</p>
+                <a href="#beranda" class="inline-flex items-center gap-1.5 font-medium text-sage-700 hover:text-sage-900 transition-colors">
+                    Kembali ke atas
+                    <i data-lucide="arrow-up" class="w-3.5 h-3.5"></i>
+                </a>
+            </div>
+        </div>
+    </footer>
+
+    <!-- ======================== JAVASCRIPT ======================== -->
+    <script>
+        // 1. Inisialisasi Lucide Icons
+        lucide.createIcons();
+
+        // 2. Mobile Menu Toggle
+        const mobileMenuBtn = document.getElementById('mobile-menu-btn');
+        const mobileMenu = document.getElementById('mobile-menu');
+        const mobileLinks = document.querySelectorAll('.mobile-link');
+
+        mobileMenuBtn.addEventListener('click', () => {
+            mobileMenu.classList.toggle('hidden');
+        });
+        mobileLinks.forEach(link => {
+            link.addEventListener('click', () => {
+                mobileMenu.classList.add('hidden');
+            });
+        });
+
+        // 3. Tab Filter Prestasi
+        const tabButtons = document.querySelectorAll('.tab-btn');
+        const sectionAkademik = document.getElementById('section-akademik');
+        const sectionNonAkademik = document.getElementById('section-non-akademik');
+
+        tabButtons.forEach(btn => {
+            btn.addEventListener('click', () => {
+                tabButtons.forEach(b => b.classList.remove('active'));
+                btn.classList.add('active');
+
+                const target = btn.getAttribute('data-tab');
+                if (target === 'semua') {
+                    sectionAkademik.style.display = 'block';
+                    sectionNonAkademik.style.display = 'block';
+                } else if (target === 'akademik') {
+                    sectionAkademik.style.display = 'block';
+                    sectionNonAkademik.style.display = 'none';
+                } else {
+                    sectionAkademik.style.display = 'none';
+                    sectionNonAkademik.style.display = 'block';
+                }
+                if (window.ScrollTrigger) {
+                    ScrollTrigger.refresh();
+                }
+            });
+        });
+
+        // 4. Kotak Komentar Interaktif (disimpan di localStorage)
+        const commentForm = document.getElementById('comment-form');
+        const commentNameInput = document.getElementById('comment-name');
+        const commentTextInput = document.getElementById('comment-text');
+        const commentsList = document.getElementById('comments-list');
+        const commentCount = document.getElementById('comment-count');
+        const commentFeedback = document.getElementById('comment-feedback');
+
+        const STORAGE_KEY = 'farih_portfolio_comments_v1';
+        const defaultComments = [
+            {
+                name: 'Pengunjung',
+                text: 'Keren sekali prestasinya Farih! Semangat terus di kelas 9 dan sukses selalu untuk ke depannya.',
+                date: 'Contoh Pesan'
+            }
+        ];
+
+        function loadComments() {
+            try {
+                const saved = localStorage.getItem(STORAGE_KEY);
+                return saved ? JSON.parse(saved) : defaultComments;
+            } catch (e) {
+                return defaultComments;
+            }
+        }
+
+        function saveComments(comments) {
+            try {
+                localStorage.setItem(STORAGE_KEY, JSON.stringify(comments));
+            } catch (e) {
+                // Abaikan jika storage penuh atau diblokir
+            }
+        }
+
+        function escapeHTML(str) {
+            const div = document.createElement('div');
+            div.textContent = str;
+            return div.innerHTML;
+        }
+
+        function renderComments() {
+            const comments = loadComments();
+            commentCount.textContent = comments.length;
+            commentsList.innerHTML = comments.map(c => `
+                <div class="bg-white border border-mint-200/80 rounded-2xl p-4 shadow-sm">
+                    <div class="flex items-center justify-between gap-2 mb-1">
+                        <span class="font-semibold text-sm text-sage-900">${escapeHTML(c.name)}</span>
+                        <span class="text-[11px] text-sage-500">${escapeHTML(c.date)}</span>
+                    </div>
+                    <p class="text-sm text-sage-700 leading-relaxed">${escapeHTML(c.text)}</p>
+                </div>
+            `).join('');
+        }
+
+        commentForm.addEventListener('submit', (e) => {
+            e.preventDefault();
+            const name = commentNameInput.value.trim();
+            const text = commentTextInput.value.trim();
+            if (!name || !text) return;
+
+            const comments = loadComments();
+            const now = new Date();
+            const dateStr = now.toLocaleDateString('id-ID', { day: 'numeric', month: 'short', year: 'numeric' });
+
+            comments.unshift({ name, text, date: dateStr });
+            saveComments(comments);
+            renderComments();
+
+            commentForm.reset();
+            commentFeedback.classList.remove('hidden');
+            setTimeout(() => commentFeedback.classList.add('hidden'), 3000);
+        });
+
+        renderComments();
+
+        // 5. Inisialisasi Lenis Smooth Scroll & GSAP ScrollTrigger
+        window.addEventListener('DOMContentLoaded', () => {
+            if (typeof Lenis !== 'undefined' && typeof gsap !== 'undefined') {
+                const lenis = new Lenis({
+                    duration: 1.15,
+                    easing: (t) => Math.min(1, 1.001 - Math.pow(2, -10 * t)),
+                    smoothWheel: true,
+                });
+
+                gsap.registerPlugin(ScrollTrigger);
+
+                // Sinkronisasi Lenis dengan ScrollTrigger
+                lenis.on('scroll', ScrollTrigger.update);
+                gsap.ticker.add((time) => {
+                    lenis.raf(time * 1000);
+                });
+                gsap.ticker.lagSmoothing(0);
+
+                // Smooth scroll untuk link anchor
+                document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+                    anchor.addEventListener('click', function (e) {
+                        const targetId = this.getAttribute('href');
+                        if (targetId && targetId !== '#') {
+                            e.preventDefault();
+                            const targetEl = document.querySelector(targetId);
+                            if (targetEl) {
+                                lenis.scrollTo(targetEl, { offset: -70 });
+                            }
+                        }
+                    });
+                });
+
+                // Animasi Hero saat halaman dibuka
+                gsap.from('.hero-stagger', {
+                    y: 26,
+                    opacity: 0,
+                    duration: 0.85,
+                    stagger: 0.1,
+                    ease: 'power3.out',
+                    clearProps: 'opacity,transform'
+                });
+
+                gsap.from('.hero-card', {
+                    y: 35,
+                    scale: 0.96,
+                    opacity: 0,
+                    duration: 1,
+                    delay: 0.2,
+                    ease: 'power3.out',
+                    clearProps: 'opacity,transform'
+                });
+
+                // Parallax ringan pada dekorasi blob
+                gsap.to('.parallax-blob', {
+                    yPercent: 25,
+                    ease: 'none',
+                    scrollTrigger: {
+                        trigger: '#beranda',
+                        start: 'top top',
+                        end: 'bottom top',
+                        scrub: true
+                    }
+                });
+
+                // Animasi reveal section (menggunakan from + once:true agar tidak tertahan di opacity: 0)
+                document.querySelectorAll('.reveal-up').forEach((el) => {
+                    gsap.from(el, {
+                        y: 28,
+                        opacity: 0,
+                        duration: 0.75,
+                        ease: 'power2.out',
+                        clearProps: 'opacity,transform',
+                        scrollTrigger: {
+                            trigger: el,
+                            start: 'top 88%',
+                            once: true
+                        }
+                    });
+                });
+
+                // Animasi reveal card
+                document.querySelectorAll('.reveal-card').forEach((card, index) => {
+                    gsap.from(card, {
+                        y: 24,
+                        opacity: 0,
+                        duration: 0.65,
+                        delay: (index % 3) * 0.08,
+                        ease: 'power2.out',
+                        clearProps: 'opacity,transform',
+                        scrollTrigger: {
+                            trigger: card,
+                            start: 'top 90%',
+                            once: true
+                        }
+                    });
+                });
+            }
+        });
+    </script>
+</body>
+</html>

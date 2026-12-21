@@ -1,0 +1,466 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Farih Ulil Azam | Portfolio</title>
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Google Fonts: Inter -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <!-- Lucide Icons -->
+    <script src="https://unpkg.com/lucide@latest"></script>
+    
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: {
+                        sans: ['Inter', 'sans-serif'],
+                    },
+                    colors: {
+                        pastel: {
+                            50: '#f0f7ff',
+                            100: '#e0effe',
+                            200: '#bae0fd',
+                            300: '#7cc5fb',
+                            400: '#36a6f6',
+                            500: '#0c8ce9',
+                            600: '#006ec7',
+                            900: '#082f49',
+                        }
+                    }
+                }
+            }
+        }
+    </script>
+
+    <style>
+        /* Subtle Grid Background Pattern */
+        .bg-grid-pattern {
+            background-color: #f4f9fd;
+            background-image: 
+                linear-gradient(to right, rgba(124, 197, 251, 0.18) 1px, transparent 1px),
+                linear-gradient(to bottom, rgba(124, 197, 251, 0.18) 1px, transparent 1px);
+            background-size: 40px 40px;
+        }
+
+        /* Glassmorphism Effect */
+        .glass-card {
+            background: rgba(255, 255, 255, 0.65);
+            backdrop-filter: blur(14px);
+            -webkit-backdrop-filter: blur(14px);
+            border: 1px solid rgba(255, 255, 255, 0.85);
+            box-shadow: 0 10px 30px -10px rgba(12, 140, 233, 0.08);
+            transition: transform 0.3s cubic-bezier(0.25, 0.8, 0.25, 1), box-shadow 0.3s ease;
+        }
+
+        .glass-card:hover {
+            transform: translateY(-4px);
+            box-shadow: 0 18px 36px -12px rgba(12, 140, 233, 0.15);
+        }
+
+        /* Floating Soft Geometric Shapes */
+        @keyframes float {
+            0% { transform: translateY(0px) rotate(0deg); }
+            50% { transform: translateY(-15px) rotate(3deg); }
+            100% { transform: translateY(0px) rotate(0deg); }
+        }
+        .animate-float {
+            animation: float 8s ease-in-out infinite;
+        }
+        .animate-float-delayed {
+            animation: float 10s ease-in-out infinite 2s;
+        }
+
+        /* Scroll Fade-in Animation */
+        .reveal {
+            opacity: 0;
+            transform: translateY(28px);
+            transition: opacity 0.8s ease-out, transform 0.8s ease-out;
+        }
+        .reveal.active {
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        /* Custom Scrollbar */
+        ::-webkit-scrollbar {
+            width: 8px;
+        }
+        ::-webkit-scrollbar-track {
+            background: #f0f7ff;
+        }
+        ::-webkit-scrollbar-thumb {
+            background: #bae0fd;
+            border-radius: 4px;
+        }
+        ::-webkit-scrollbar-thumb:hover {
+            background: #7cc5fb;
+        }
+    </style>
+</head>
+<body class="bg-grid-pattern text-slate-800 antialiased overflow-x-hidden relative selection:bg-pastel-200 selection:text-pastel-900">
+
+    <!-- Decorative Background Geometric Elements -->
+    <div class="fixed inset-0 pointer-events-none overflow-hidden -z-10">
+        <div class="absolute -top-24 -left-24 w-96 h-96 bg-pastel-200/40 rounded-full blur-3xl animate-float"></div>
+        <div class="absolute top-1/3 -right-24 w-80 h-80 bg-blue-200/35 rounded-full blur-3xl animate-float-delayed"></div>
+        <div class="absolute bottom-10 left-1/4 w-72 h-72 bg-sky-100/60 rounded-full blur-2xl animate-float"></div>
+        
+        <!-- Subtle SVG Geometric Ring -->
+        <svg class="absolute top-40 right-12 w-32 h-32 text-pastel-300/30 hidden lg:block animate-float" viewBox="0 0 100 100" fill="none" stroke="currentColor" stroke-width="1.5">
+            <circle cx="50" cy="50" r="40" stroke-dasharray="6 6" />
+        </svg>
+    </div>
+
+    <!-- Navigation Bar -->
+    <header class="fixed top-0 left-0 right-0 z-50 transition-all duration-300" id="navbar">
+        <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 py-4">
+            <nav class="glass-card rounded-2xl px-5 py-3 flex items-center justify-between">
+                <a href="#hero" class="font-bold text-lg tracking-tight text-slate-800 flex items-center gap-2">
+                    <span class="w-8 h-8 rounded-xl bg-pastel-400 text-white flex items-center justify-center text-sm font-bold shadow-sm">F</span>
+                    <span>Farih<span class="text-pastel-500">.</span></span>
+                </a>
+
+                <!-- Desktop Menu -->
+                <div class="hidden md:flex items-center gap-8 text-sm font-medium text-slate-600">
+                    <a href="#about" class="hover:text-pastel-600 transition-colors">About</a>
+                    <a href="#experience" class="hover:text-pastel-600 transition-colors">Experience</a>
+                    <a href="#projects" class="hover:text-pastel-600 transition-colors">Projects</a>
+                    <a href="#contact" class="px-4 py-2 rounded-xl bg-pastel-500 text-white hover:bg-pastel-600 transition-colors shadow-sm">Contact</a>
+                </div>
+
+                <!-- Mobile Menu Button -->
+                <button id="mobile-menu-btn" class="md:hidden p-2 rounded-lg text-slate-600 hover:bg-pastel-100 transition-colors" aria-label="Toggle Menu">
+                    <i data-lucide="menu" class="w-5 h-5"></i>
+                </button>
+            </nav>
+
+            <!-- Mobile Dropdown Menu -->
+            <div id="mobile-menu" class="hidden md:hidden mt-2 glass-card rounded-2xl p-4 flex flex-col gap-3 text-sm font-medium text-slate-600">
+                <a href="#about" class="mobile-link px-3 py-2 rounded-lg hover:bg-pastel-50 hover:text-pastel-600 transition-colors">About</a>
+                <a href="#experience" class="mobile-link px-3 py-2 rounded-lg hover:bg-pastel-50 hover:text-pastel-600 transition-colors">Experience</a>
+                <a href="#projects" class="mobile-link px-3 py-2 rounded-lg hover:bg-pastel-50 hover:text-pastel-600 transition-colors">Projects</a>
+                <a href="#contact" class="mobile-link px-3 py-2 rounded-xl bg-pastel-500 text-white text-center hover:bg-pastel-600 transition-colors">Contact</a>
+            </div>
+        </div>
+    </header>
+
+    <main class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 pt-32 pb-20 space-y-28 sm:space-y-36">
+
+        <!-- Hero Section -->
+        <section id="hero" class="min-h-[75vh] flex flex-col justify-center items-center text-center reveal active">
+            <div class="inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-white/80 border border-pastel-200 text-pastel-600 text-xs sm:text-sm font-medium mb-6 shadow-sm">
+                <span class="w-2 h-2 rounded-full bg-pastel-400 animate-pulse"></span>
+                Open for Creative Collaborations
+            </div>
+
+            <h1 class="text-4xl sm:text-5xl md:text-6xl font-bold tracking-tight text-slate-900 mb-6 leading-tight">
+                Hi, I'm <span class="text-transparent bg-clip-text bg-gradient-to-r from-pastel-600 to-sky-400">Farih Ulil Azam</span>
+            </h1>
+
+            <p class="max-w-2xl text-base sm:text-lg text-slate-600 leading-relaxed mb-10 font-normal">
+                Student at <strong class="font-semibold text-slate-800">MTs Al Ma'arif</strong>
+                <span class="mx-2 text-pastel-400">|</span>
+                Skilled in Academic Education &amp; Technological Advancement
+                <span class="mx-2 text-pastel-400">|</span>
+                Passionate about Technology, <strong class="font-semibold text-slate-800">Graphic Design &amp; Editing</strong>
+            </p>
+
+            <div class="flex flex-wrap items-center justify-center gap-4">
+                <a href="#projects" class="px-6 py-3 rounded-xl bg-pastel-500 text-white font-medium hover:bg-pastel-600 transition-all shadow-md hover:shadow-lg flex items-center gap-2">
+                    View Projects
+                    <i data-lucide="arrow-right" class="w-4 h-4"></i>
+                </a>
+                <a href="#contact" class="px-6 py-3 rounded-xl glass-card text-slate-700 font-medium hover:text-pastel-600 flex items-center gap-2">
+                    Get in Touch
+                </a>
+            </div>
+        </section>
+
+        <!-- About Section -->
+        <section id="about" class="scroll-mt-28 reveal">
+            <div class="text-center mb-12">
+                <h2 class="text-xs font-bold uppercase tracking-widest text-pastel-500 mb-2">Get to know me</h2>
+                <h3 class="text-3xl font-bold text-slate-900">About Me</h3>
+            </div>
+
+            <div class="glass-card rounded-3xl p-6 sm:p-10 md:p-12">
+                <div class="grid md:grid-cols-12 gap-8 items-center">
+                    <!-- Decorative Avatar Placeholder -->
+                    <div class="md:col-span-4 flex justify-center">
+                        <div class="relative w-48 h-48 sm:w-56 sm:h-56 rounded-3xl bg-gradient-to-br from-pastel-100 to-blue-200 p-1.5 shadow-inner">
+                            <div class="w-full h-full rounded-[20px] bg-white/80 flex flex-col items-center justify-center text-pastel-500 overflow-hidden">
+                                <i data-lucide="user" class="w-20 h-20 opacity-40 mb-2"></i>
+                                <span class="text-xs font-medium text-slate-500">Farih Ulil Azam</span>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Two Professional Paragraphs -->
+                    <div class="md:col-span-8 space-y-5 text-slate-600 text-sm sm:text-base leading-relaxed">
+                        <p>
+                            I am a dedicated student at <strong>MTs Al Ma'arif</strong> with a strong commitment to academic excellence and a deep enthusiasm for the rapid evolution of modern technology. My educational journey has continuously inspired me to bridge core academic knowledge with practical digital skills, allowing me to adapt quickly to new tools, platforms, and creative workflows.
+                        </p>
+                        <p>
+                            Beyond the classroom, I channel my creativity into <strong>graphic design and digital editing</strong>, crafting visually engaging content that communicates ideas clearly and aesthetically. Through my active involvement in the student council (OSIS), I leverage both my organizational leadership and creative capabilities to support school initiatives, inspire peers, and deliver a meaningful, positive impact on my community.
+                        </p>
+
+                        <!-- Quick Skill Badges -->
+                        <div class="pt-4 flex flex-wrap gap-2">
+                            <span class="px-3 py-1 rounded-full bg-pastel-100 text-pastel-900 text-xs font-medium">Graphic Design</span>
+                            <span class="px-3 py-1 rounded-full bg-pastel-100 text-pastel-900 text-xs font-medium">Photo &amp; Video Editing</span>
+                            <span class="px-3 py-1 rounded-full bg-pastel-100 text-pastel-900 text-xs font-medium">Academic Excellence</span>
+                            <span class="px-3 py-1 rounded-full bg-pastel-100 text-pastel-900 text-xs font-medium">Tech Enthusiast</span>
+                            <span class="px-3 py-1 rounded-full bg-pastel-100 text-pastel-900 text-xs font-medium">Student Leadership</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Experience & Volunteer Section -->
+        <section id="experience" class="scroll-mt-28 reveal">
+            <div class="text-center mb-12">
+                <h2 class="text-xs font-bold uppercase tracking-widest text-pastel-500 mb-2">Leadership &amp; Service</h2>
+                <h3 class="text-3xl font-bold text-slate-900">Experience &amp; Volunteer</h3>
+            </div>
+
+            <div class="max-w-3xl mx-auto relative">
+                <!-- Timeline Vertical Line -->
+                <div class="absolute left-5 sm:left-8 top-4 bottom-4 w-0.5 bg-pastel-200"></div>
+
+                <!-- Experience Item -->
+                <div class="relative pl-14 sm:pl-20 pb-8">
+                    <!-- Timeline Dot -->
+                    <div class="absolute left-3 sm:left-6 top-6 w-4 h-4 rounded-full bg-pastel-500 border-4 border-white shadow-sm"></div>
+
+                    <div class="glass-card rounded-3xl p-6 sm:p-8">
+                        <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2 mb-4">
+                            <div>
+                                <h4 class="text-lg sm:text-xl font-bold text-slate-900">Student Council Member (OSIS)</h4>
+                                <p class="text-pastel-600 font-medium text-sm">MTs Al Ma'arif</p>
+                            </div>
+                            <span class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-pastel-100 text-pastel-900 text-xs font-semibold w-fit">
+                                <i data-lucide="calendar" class="w-3.5 h-3.5"></i>
+                                2024 / 2025
+                            </span>
+                        </div>
+
+                        <p class="text-slate-600 text-sm sm:text-base leading-relaxed mb-4">
+                            Actively contributed to student leadership, school event coordination, and digital media management to enhance student engagement and school culture.
+                        </p>
+
+                        <ul class="space-y-2.5 text-sm text-slate-600">
+                            <li class="flex items-start gap-2.5">
+                                <i data-lucide="check-circle-2" class="w-4 h-4 text-pastel-500 shrink-0 mt-0.5"></i>
+                                <span>Served as a key contributor to the school's digital presence, designing promotional graphics and editing visual content for events.</span>
+                            </li>
+                            <li class="flex items-start gap-2.5">
+                                <i data-lucide="check-circle-2" class="w-4 h-4 text-pastel-500 shrink-0 mt-0.5"></i>
+                                <span>Collaborated with fellow council members to plan, execute, and document major school activities and academic programs.</span>
+                            </li>
+                            <li class="flex items-start gap-2.5">
+                                <i data-lucide="check-circle-2" class="w-4 h-4 text-pastel-500 shrink-0 mt-0.5"></i>
+                                <span>Represented student aspirations while maintaining high standards of discipline, teamwork, and responsibility.</span>
+                            </li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Projects & Achievements Section -->
+        <section id="projects" class="scroll-mt-28 reveal">
+            <div class="text-center mb-12">
+                <h2 class="text-xs font-bold uppercase tracking-widest text-pastel-500 mb-2">Portfolio Showcase</h2>
+                <h3 class="text-3xl font-bold text-slate-900">Featured Projects &amp; Achievements</h3>
+            </div>
+
+            <div class="grid md:grid-cols-2 gap-6 sm:gap-8">
+                <!-- Project Card 1 -->
+                <article class="glass-card rounded-3xl overflow-hidden flex flex-col">
+                    <div class="h-52 bg-gradient-to-br from-pastel-100 via-sky-50 to-blue-100 p-6 flex items-center justify-center relative overflow-hidden group">
+                        <div class="absolute inset-0 bg-grid-pattern opacity-40"></div>
+                        <div class="relative z-10 w-20 h-20 rounded-2xl bg-white/90 shadow-md flex items-center justify-center text-pastel-500 group-hover:scale-110 transition-transform duration-300">
+                            <i data-lucide="palette" class="w-10 h-10"></i>
+                        </div>
+                        <span class="absolute top-4 right-4 px-3 py-1 rounded-full bg-white/80 text-pastel-700 text-xs font-semibold shadow-sm">
+                            Creative Media
+                        </span>
+                    </div>
+                    <div class="p-6 sm:p-8 flex-1 flex flex-col">
+                        <h4 class="text-xl font-bold text-slate-900 mb-3">School Account Editor &amp; Designer</h4>
+                        <p class="text-slate-600 text-sm leading-relaxed mb-6 flex-1">
+                            Led the visual design and content editing for the official MTs Al Ma'arif social media account. Produced engaging posters, event recaps, and aesthetic feeds that strengthened the school's digital identity.
+                        </p>
+                        <div class="flex flex-wrap gap-2 mt-auto">
+                            <span class="px-2.5 py-1 rounded-lg bg-pastel-50 text-pastel-600 text-xs font-medium border border-pastel-100">Graphic Design</span>
+                            <span class="px-2.5 py-1 rounded-lg bg-pastel-50 text-pastel-600 text-xs font-medium border border-pastel-100">Content Editing</span>
+                            <span class="px-2.5 py-1 rounded-lg bg-pastel-50 text-pastel-600 text-xs font-medium border border-pastel-100">Social Media</span>
+                        </div>
+                    </div>
+                </article>
+
+                <!-- Project Card 2 -->
+                <article class="glass-card rounded-3xl overflow-hidden flex flex-col">
+                    <div class="h-52 bg-gradient-to-br from-blue-100 via-pastel-100 to-sky-50 p-6 flex items-center justify-center relative overflow-hidden group">
+                        <div class="absolute inset-0 bg-grid-pattern opacity-40"></div>
+                        <div class="relative z-10 w-20 h-20 rounded-2xl bg-white/90 shadow-md flex items-center justify-center text-pastel-500 group-hover:scale-110 transition-transform duration-300">
+                            <i data-lucide="award" class="w-10 h-10"></i>
+                        </div>
+                        <span class="absolute top-4 right-4 px-3 py-1 rounded-full bg-white/80 text-pastel-700 text-xs font-semibold shadow-sm">
+                            Achievement
+                        </span>
+                    </div>
+                    <div class="p-6 sm:p-8 flex-1 flex flex-col">
+                        <h4 class="text-xl font-bold text-slate-900 mb-3">Outstanding Student Recognition</h4>
+                        <p class="text-slate-600 text-sm leading-relaxed mb-6 flex-1">
+                            Successfully recognized as an Outstanding Student (Siswa Berprestasi) for consistently demonstrating excellence in academic performance, positive character, and active contributions to school technology and design initiatives.
+                        </p>
+                        <div class="flex flex-wrap gap-2 mt-auto">
+                            <span class="px-2.5 py-1 rounded-lg bg-pastel-50 text-pastel-600 text-xs font-medium border border-pastel-100">Academics</span>
+                            <span class="px-2.5 py-1 rounded-lg bg-pastel-50 text-pastel-600 text-xs font-medium border border-pastel-100">Leadership</span>
+                            <span class="px-2.5 py-1 rounded-lg bg-pastel-50 text-pastel-600 text-xs font-medium border border-pastel-100">Excellence</span>
+                        </div>
+                    </div>
+                </article>
+            </div>
+        </section>
+
+        <!-- Contact Section -->
+        <section id="contact" class="scroll-mt-28 reveal">
+            <div class="text-center mb-12">
+                <h2 class="text-xs font-bold uppercase tracking-widest text-pastel-500 mb-2">Let's Connect</h2>
+                <h3 class="text-3xl font-bold text-slate-900">Get in Touch</h3>
+            </div>
+
+            <div class="glass-card rounded-3xl p-6 sm:p-10 md:p-12 max-w-4xl mx-auto">
+                <div class="grid md:grid-cols-12 gap-10">
+                    <!-- Contact Info & Socials -->
+                    <div class="md:col-span-5 flex flex-col justify-between space-y-6">
+                        <div>
+                            <h4 class="text-xl font-bold text-slate-900 mb-3">Let's work together</h4>
+                            <p class="text-slate-600 text-sm leading-relaxed">
+                                Have a creative project in mind, want to collaborate on graphic design or editing, or simply want to say hello? Feel free to send a message!
+                            </p>
+                        </div>
+
+                        <div class="space-y-3">
+                            <p class="text-xs font-bold uppercase tracking-wider text-slate-400">Social Media</p>
+                            <div class="flex flex-col gap-3">
+                                <a href="https://linkedin.com" target="_blank" rel="noopener noreferrer" class="flex items-center gap-3 p-3 rounded-2xl bg-white/70 border border-pastel-100 text-slate-700 hover:text-pastel-600 hover:border-pastel-300 transition-all">
+                                    <span class="w-9 h-9 rounded-xl bg-pastel-100 text-pastel-600 flex items-center justify-center">
+                                        <i data-lucide="linkedin" class="w-4 h-4"></i>
+                                    </span>
+                                    <span class="text-sm font-medium">LinkedIn</span>
+                                </a>
+                                <a href="https://instagram.com" target="_blank" rel="noopener noreferrer" class="flex items-center gap-3 p-3 rounded-2xl bg-white/70 border border-pastel-100 text-slate-700 hover:text-pastel-600 hover:border-pastel-300 transition-all">
+                                    <span class="w-9 h-9 rounded-xl bg-pastel-100 text-pastel-600 flex items-center justify-center">
+                                        <i data-lucide="instagram" class="w-4 h-4"></i>
+                                    </span>
+                                    <span class="text-sm font-medium">Instagram</span>
+                                </a>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Contact Form -->
+                    <div class="md:col-span-7">
+                        <form id="contact-form" class="space-y-4">
+                            <div>
+                                <label for="name" class="block text-xs font-semibold text-slate-700 mb-1.5">Full Name</label>
+                                <input type="text" id="name" required placeholder="Your name"
+                                    class="w-full px-4 py-3 rounded-xl bg-white/80 border border-pastel-200 text-sm focus:outline-none focus:ring-2 focus:ring-pastel-400 focus:border-transparent transition-all placeholder:text-slate-400">
+                            </div>
+                            <div>
+                                <label for="email" class="block text-xs font-semibold text-slate-700 mb-1.5">Email Address</label>
+                                <input type="email" id="email" required placeholder="you@example.com"
+                                    class="w-full px-4 py-3 rounded-xl bg-white/80 border border-pastel-200 text-sm focus:outline-none focus:ring-2 focus:ring-pastel-400 focus:border-transparent transition-all placeholder:text-slate-400">
+                            </div>
+                            <div>
+                                <label for="message" class="block text-xs font-semibold text-slate-700 mb-1.5">Message</label>
+                                <textarea id="message" rows="4" required placeholder="Write your message here..."
+                                    class="w-full px-4 py-3 rounded-xl bg-white/80 border border-pastel-200 text-sm focus:outline-none focus:ring-2 focus:ring-pastel-400 focus:border-transparent transition-all placeholder:text-slate-400 resize-none"></textarea>
+                            </div>
+                            <button type="submit" class="w-full py-3 rounded-xl bg-pastel-500 text-white font-medium hover:bg-pastel-600 transition-all shadow-sm hover:shadow-md flex items-center justify-center gap-2">
+                                Send Message
+                                <i data-lucide="send" class="w-4 h-4"></i>
+                            </button>
+                        </form>
+
+                        <!-- Feedback Message Box -->
+                        <div id="form-feedback" class="hidden mt-4 p-4 rounded-xl bg-pastel-100 text-pastel-900 text-sm flex items-center gap-2 border border-pastel-200">
+                            <i data-lucide="check-circle" class="w-4 h-4 text-pastel-600 shrink-0"></i>
+                            <span>Thank you for your message! I will get back to you soon.</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+    </main>
+
+    <!-- Footer -->
+    <footer class="border-t border-pastel-200/60 bg-white/40 backdrop-blur-sm">
+        <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 py-8 flex flex-col sm:flex-row items-center justify-between gap-4 text-xs sm:text-sm text-slate-500">
+            <p>&copy; 2026 Farih Ulil Azam. All rights reserved.</p>
+            <p>Crafted with precision &amp; pastel aesthetics.</p>
+        </div>
+    </footer>
+
+    <!-- JavaScript for Interactions & Scroll Animations -->
+    <script>
+        // Initialize Lucide Icons
+        lucide.createIcons();
+
+        // Mobile Menu Toggle
+        const mobileMenuBtn = document.getElementById('mobile-menu-btn');
+        const mobileMenu = document.getElementById('mobile-menu');
+        const mobileLinks = document.querySelectorAll('.mobile-link');
+
+        mobileMenuBtn.addEventListener('click', () => {
+            mobileMenu.classList.toggle('hidden');
+        });
+
+        mobileLinks.forEach(link => {
+            link.addEventListener('click', () => {
+                mobileMenu.classList.add('hidden');
+            });
+        });
+
+        // Scroll Reveal Animation using Intersection Observer
+        const revealElements = document.querySelectorAll('.reveal');
+        const revealObserver = new IntersectionObserver((entries, observer) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    entry.target.classList.add('active');
+                    observer.unobserve(entry.target);
+                }
+            });
+        }, {
+            threshold: 0.12,
+            rootMargin: '0px 0px -40px 0px'
+        });
+
+        revealElements.forEach(el => revealObserver.observe(el));
+
+        // Contact Form Submission Handling (No alert() used)
+        const contactForm = document.getElementById('contact-form');
+        const formFeedback = document.getElementById('form-feedback');
+
+        contactForm.addEventListener('submit', (e) => {
+            e.preventDefault();
+            formFeedback.classList.remove('hidden');
+            contactForm.reset();
+
+            setTimeout(() => {
+                formFeedback.classList.add('hidden');
+            }, 5000);
+        });
+    </script>
+</body>
+</html>

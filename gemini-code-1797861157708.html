@@ -1,0 +1,178 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Farih Ulil Azam | Portfolio</title>
+    <!-- Font Modern Sans-Serif (Plus Jakarta Sans) -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+    <!-- Elemen Dekoratif Geometris Transparan -->
+    <div class="bg-blur-circle circle-1"></div>
+    <div class="bg-blur-circle circle-2"></div>
+
+    <!-- Navigasi -->
+    <nav class="navbar">
+        <div class="nav-container">
+            <a href="#home" class="logo">Farih<span>.</span></a>
+            <ul class="nav-links">
+                <li><a href="#about">About</a></li>
+                <li><a href="#experience">Experience</a></li>
+                <li><a href="#projects">Projects</a></li>
+                <li><a href="#contact">Contact</a></li>
+            </ul>
+        </div>
+    </nav>
+
+    <!-- 1. Hero Section -->
+    <section id="home" class="hero">
+        <div class="container hero-content reveal">
+            <span class="badge">Available for Creative Collaboration</span>
+            <h1>Hi, I'm <span class="highlight">Farih Ulil Azam</span></h1>
+            <p class="subtitle">
+                Student at MTs Al Ma'arif &bull; Academic &amp; Tech Enthusiast &bull; Aspiring Graphic Designer &amp; Editor
+            </p>
+            <div class="hero-buttons">
+                <a href="#projects" class="btn btn-primary">View My Work</a>
+                <a href="#contact" class="btn btn-outline">Get in Touch</a>
+            </div>
+        </div>
+    </section>
+
+    <!-- 2. About Me Section -->
+    <section id="about" class="section">
+        <div class="container reveal">
+            <h2 class="section-title">About Me</h2>
+            <div class="glass-card about-card">
+                <p>
+                    I am a dedicated student at MTs Al Ma'arif with a strong commitment to academic excellence and a deep curiosity about technological advancements. I enjoy exploring how modern digital tools and technology continue to shape the way we learn, communicate, and solve everyday problems.
+                </p>
+                <p>
+                    Beyond the classroom, I channel my enthusiasm into visual storytelling as an aspiring graphic designer and video editor. Through my active involvement in school organizations, I have learned to combine creativity with teamwork—using my design and editing skills to produce engaging content and make a positive impact on my school community.
+                </p>
+            </div>
+        </div>
+    </section>
+
+    <!-- 3. Experience & Volunteer Section -->
+    <section id="experience" class="section">
+        <div class="container reveal">
+            <h2 class="section-title">Experience &amp; Volunteer</h2>
+            <div class="timeline">
+                <div class="timeline-item glass-card">
+                    <div class="timeline-header">
+                        <h3>Student Council (OSIS) Member</h3>
+                        <span class="timeline-date">2024 / 2025</span>
+                    </div>
+                    <p class="timeline-org">MTs Al Ma'arif</p>
+                    <ul class="timeline-details">
+                        <li>Actively collaborated with fellow committee members to plan, organize, and execute various school events and student programs.</li>
+                        <li>Contributed to creative media needs, including designing event posters, banners, and editing documentation videos.</li>
+                        <li>Assisted in maintaining clear communication between students and school faculty to foster a positive and productive school environment.</li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- 4. Projects Section -->
+    <section id="projects" class="section">
+        <div class="container reveal">
+            <h2 class="section-title">Projects &amp; Highlights</h2>
+            <div class="projects-grid">
+                <!-- Proyek 1 -->
+                <div class="project-card glass-card">
+                    <div class="project-image-placeholder">
+                        <span>Graphic Design &amp; Editing</span>
+                    </div>
+                    <div class="project-info">
+                        <h3>School Social Media Designer &amp; Editor</h3>
+                        <p>Managed visual content creation for the official school account, including designing informative graphics, event posters, and editing engaging short-form videos to boost school communication.</p>
+                        <div class="project-tags">
+                            <span>Graphic Design</span>
+                            <span>Video Editing</span>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Proyek 2 -->
+                <div class="project-card glass-card">
+                    <div class="project-image-placeholder placeholder-alt">
+                        <span>Academic Achievement</span>
+                    </div>
+                    <div class="project-info">
+                        <h3>Top Achieving Student Recognition</h3>
+                        <p>Awarded as a high-achieving student for consistent academic dedication, active participation in school activities, and effectively balancing studies with creative organizational roles.</p>
+                        <div class="project-tags">
+                            <span>Academic Excellence</span>
+                            <span>Leadership</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- 5. Contact Section -->
+    <section id="contact" class="section">
+        <div class="container reveal">
+            <h2 class="section-title">Get In Touch</h2>
+            <div class="contact-wrapper glass-card">
+                <div class="contact-info">
+                    <h3>Let's connect!</h3>
+                    <p>Feel free to reach out if you'd like to discuss creative projects, technology, or potential collaborations.</p>
+                    <div class="social-links">
+                        <a href="https://linkedin.com" target="_blank" rel="noopener noreferrer" class="social-btn">LinkedIn</a>
+                        <a href="https://instagram.com" target="_blank" rel="noopener noreferrer" class="social-btn">Instagram</a>
+                    </div>
+                </div>
+
+                <form class="contact-form" action="#" method="POST">
+                    <div class="form-group">
+                        <label for="name">Name</label>
+                        <input type="text" id="name" name="name" placeholder="Your Name" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="email">Email</label>
+                        <input type="email" id="email" name="email" placeholder="your.email@example.com" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="message">Message</label>
+                        <textarea id="message" name="message" rows="4" placeholder="Write your message here..." required></textarea>
+                    </div>
+                    <button type="submit" class="btn btn-primary btn-full">Send Message</button>
+                </form>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <p>&copy; 2026 Farih Ulil Azam. Crafted with clean design &amp; pastel aesthetics.</p>
+    </footer>
+
+    <!-- Script ringan untuk animasi Fade-In saat di-scroll -->
+    <script>
+        const observerOptions = {
+            threshold: 0.15
+        };
+
+        const observer = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    entry.target.classList.add('active');
+                }
+            });
+        }, observerOptions);
+
+        document.querySelectorAll('.reveal').forEach(el => {
+            observer.observe(el);
+        });
+    </script>
+</body>
+</html>

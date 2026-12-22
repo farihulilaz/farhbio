@@ -1,0 +1,792 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="description" content="Portofolio pribadi Farih Ulil Azam — Pelajar kelas 9 MTs Al-Maarif, pengurus OSIS 2024/2025, berprestasi di bidang akademik, keagamaan, dan kreatif." />
+  <title>Farih Ulil Azam — Portofolio Pribadi</title>
+
+  <!-- Google Fonts: Fraunces (editorial display) + Plus Jakarta Sans (clean body) -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,300..600;1,9..144,300..500&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet" />
+
+  <!-- Lenis smooth scroll stylesheet -->
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/lenis@1.3.11/dist/lenis.css" />
+
+  <!-- Main stylesheet -->
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <!-- Scroll progress bar -->
+  <div class="scroll-progress" aria-hidden="true">
+    <div class="scroll-progress__bar" id="scrollProgressBar"></div>
+  </div>
+
+  <!-- Brief opening greeting curtain (Sapaan Pembuka) -->
+  <div class="welcome-curtain" id="welcomeCurtain" role="dialog" aria-label="Sapaan selamat datang" aria-live="polite">
+    <div class="welcome-curtain__inner">
+      <div class="welcome-curtain__ornament" aria-hidden="true">
+        <svg width="44" height="44" viewBox="0 0 44 44" fill="none">
+          <rect x="9" y="9" width="26" height="26" rx="2" stroke="currentColor" stroke-width="1.2" transform="rotate(45 22 22)" />
+          <rect x="9" y="9" width="26" height="26" rx="2" stroke="currentColor" stroke-width="1.2" />
+          <circle cx="22" cy="22" r="3" fill="currentColor" />
+        </svg>
+      </div>
+      <p class="welcome-curtain__eyebrow">Assalamu’alaikum &amp; Selamat Datang</p>
+      <h2 class="welcome-curtain__title">Farih Ulil Azam</h2>
+      <p class="welcome-curtain__subtitle">Pelajar · Kreator Visual · Penggiat Seni Qur’ani</p>
+      <button type="button" class="welcome-curtain__skip" id="skipCurtainBtn">Masuk ke Profil</button>
+    </div>
+  </div>
+
+  <!-- Navigation Header -->
+  <header class="site-header" id="siteHeader">
+    <nav class="nav-pill" aria-label="Navigasi utama">
+      <a href="#beranda" class="nav-brand" aria-label="Kembali ke beranda Farih Ulil Azam">
+        <span class="nav-brand__monogram" aria-hidden="true">F</span>
+        <span class="nav-brand__text">Farih Ulil Azam</span>
+      </a>
+
+      <ul class="nav-links" id="navLinks">
+        <li><a href="#profil">Profil</a></li>
+        <li><a href="#osis">Pengalaman</a></li>
+        <li><a href="#prestasi">Prestasi</a></li>
+        <li><a href="#minat">Minat</a></li>
+        <li><a href="#komentar">Komentar</a></li>
+      </ul>
+
+      <a href="#sosial" class="nav-cta">Terhubung</a>
+
+      <button type="button" class="nav-toggle" id="navToggle" aria-label="Buka menu navigasi" aria-expanded="false" aria-controls="mobileDrawer">
+        <span></span>
+        <span></span>
+      </button>
+    </nav>
+  </header>
+
+  <!-- Mobile Navigation Drawer -->
+  <div class="mobile-drawer" id="mobileDrawer" aria-hidden="true">
+    <div class="mobile-drawer__panel">
+      <p class="mobile-drawer__label">Navigasi Halaman</p>
+      <ul class="mobile-drawer__links">
+        <li><a href="#beranda"><span>00</span> Beranda</a></li>
+        <li><a href="#profil"><span>01</span> Profil Pribadi</a></li>
+        <li><a href="#osis"><span>02</span> Pengalaman OSIS</a></li>
+        <li><a href="#prestasi"><span>03</span> Prestasi Akademik &amp; Non-Akademik</a></li>
+        <li><a href="#minat"><span>04</span> Minat &amp; Fokus</a></li>
+        <li><a href="#penutup"><span>05</span> Kata Penutup</a></li>
+        <li><a href="#komentar"><span>06</span> Komentar &amp; Sosial Media</a></li>
+      </ul>
+    </div>
+  </div>
+
+  <main id="mainContent">
+    <!-- ============================================================
+         00 / HERO — SAPAAN & PERKENALAN
+         ============================================================ -->
+    <section class="hero" id="beranda">
+      <div class="hero__ambient hero__ambient--one" aria-hidden="true"></div>
+      <div class="hero__ambient hero__ambient--two" aria-hidden="true"></div>
+
+      <div class="container hero__grid">
+        <div class="hero__content">
+          <div class="greeting-badge hero-stagger">
+            <span class="greeting-badge__dot" aria-hidden="true"></span>
+            <span>Assalamu’alaikum, Selamat Datang!</span>
+          </div>
+
+          <h1 class="hero__title hero-stagger">
+            Halo, saya<br />
+            <em>Farih Ulil Azam.</em>
+          </h1>
+
+          <p class="hero__lead hero-stagger">
+            Pelajar kelas 9 di <strong>MTs Al-Maarif</strong> yang gemar belajar, berkreasi secara visual, serta menorehkan prestasi di bidang akademik maupun non-akademik. Mari kenali perjalanan, pengalaman, dan karya saya lebih dekat.
+          </p>
+
+          <div class="hero__actions hero-stagger">
+            <a href="#profil" class="btn btn--primary" id="heroPrimaryCta">
+              <span>Pelajari Lebih Lanjut</span>
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <path d="M5 12h14" /><path d="m12 5 7 7-7 7" />
+              </svg>
+            </a>
+            <a href="#prestasi" class="btn btn--soft">
+              <span>Lihat Prestasi</span>
+            </a>
+          </div>
+
+          <!-- Quick index strip so visitors immediately locate info -->
+          <div class="quick-nav hero-stagger" aria-label="Ringkasan navigasi cepat">
+            <a href="#profil" class="quick-nav__item">
+              <span class="quick-nav__num">01</span>
+              <span class="quick-nav__label">Profil</span>
+            </a>
+            <a href="#osis" class="quick-nav__item">
+              <span class="quick-nav__num">02</span>
+              <span class="quick-nav__label">OSIS 24/25</span>
+            </a>
+            <a href="#prestasi" class="quick-nav__item">
+              <span class="quick-nav__num">03</span>
+              <span class="quick-nav__label">Prestasi</span>
+            </a>
+            <a href="#minat" class="quick-nav__item">
+              <span class="quick-nav__num">04</span>
+              <span class="quick-nav__label">Minat</span>
+            </a>
+          </div>
+        </div>
+
+        <div class="hero__visual">
+          <div class="hero-art-frame" id="heroArtFrame">
+            <img
+              src="assets/hero-art.jpg"
+              alt="Ilustrasi kaca pastel hijau sage dan motif geometris Islami emas dengan daun eukaliptus yang melambangkan harmoni ilmu dan kreativitas"
+              class="hero-art-frame__img"
+            />
+            <div class="hero-art-frame__sheen" aria-hidden="true"></div>
+          </div>
+
+          <!-- Floating editorial info chips -->
+          <div class="float-chip float-chip--top" id="floatChipTop">
+            <span class="float-chip__icon" aria-hidden="true">
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8">
+                <path d="M22 10v6M2 10l10-5 10 5-10 5z" />
+                <path d="M6 12v5c0 2 3 3 6 3s6-1 6-3v-5" />
+              </svg>
+            </span>
+            <div>
+              <p class="float-chip__eyebrow">Pendidikan</p>
+              <p class="float-chip__value">Kelas 9 · MTs Al-Maarif</p>
+            </div>
+          </div>
+
+          <div class="float-chip float-chip--bottom" id="floatChipBottom">
+            <span class="float-chip__icon float-chip__icon--gold" aria-hidden="true">
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8">
+                <circle cx="12" cy="8" r="6" />
+                <path d="M15.477 12.89 17 22l-5-3-5 3 1.523-9.11" />
+              </svg>
+            </span>
+            <div>
+              <p class="float-chip__eyebrow">Akademik Utama</p>
+              <p class="float-chip__value">Juara 1 · 5 Semester</p>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="hero__scroll-hint" aria-hidden="true">
+        <span>Gulir ke bawah</span>
+        <div class="hero__scroll-line"></div>
+      </div>
+    </section>
+
+    <!-- Subtle Marquee Ribbon -->
+    <div class="ribbon" aria-hidden="true">
+      <div class="ribbon__track">
+        <span>MTs Al-Maarif</span><i class="ribbon__dot"></i>
+        <span>Juara 1 × 5 Semester</span><i class="ribbon__dot"></i>
+        <span>OSIS 2024/2025</span><i class="ribbon__dot"></i>
+        <span>Desainer · Editor · Fotografer</span><i class="ribbon__dot"></i>
+        <span>Qiro’ah &amp; Kaligrafi</span><i class="ribbon__dot"></i>
+        <span>Tahfidz Al-Qur’an</span><i class="ribbon__dot"></i>
+        <!-- Duplicate for seamless loop -->
+        <span>MTs Al-Maarif</span><i class="ribbon__dot"></i>
+        <span>Juara 1 × 5 Semester</span><i class="ribbon__dot"></i>
+        <span>OSIS 2024/2025</span><i class="ribbon__dot"></i>
+        <span>Desainer · Editor · Fotografer</span><i class="ribbon__dot"></i>
+        <span>Qiro’ah &amp; Kaligrafi</span><i class="ribbon__dot"></i>
+        <span>Tahfidz Al-Qur’an</span><i class="ribbon__dot"></i>
+      </div>
+    </div>
+
+    <!-- ============================================================
+         01 / PROFIL PRIBADI — TENTANG SAYA
+         ============================================================ -->
+    <section class="section section--surface" id="profil">
+      <div class="container">
+        <div class="section-header reveal-up">
+          <span class="section-tag">01 / Profil Pribadi</span>
+          <h2 class="section-title">Mengenal lebih dekat perjalanan belajar &amp; berkarya.</h2>
+        </div>
+
+        <div class="profile-grid">
+          <div class="profile-narrative reveal-up">
+            <p class="profile-narrative__lead">
+              Saya <strong>Farih Ulil Azam</strong>, seorang pelajar yang saat ini menempuh pendidikan di <strong>kelas 9 MTs Al-Maarif</strong>.
+            </p>
+            <p>
+              Sebagai siswa yang aktif di lingkungan sekolah maupun kegiatan keagamaan, saya sangat senang mengeksplorasi ide-ide kreatif sekaligus menjaga komitmen dalam prestasi belajar. Bagi saya, keseimbangan antara capaian akademik, keaktifan berorganisasi, dan pendalaman nilai-nilai Al-Qur’an adalah fondasi penting untuk terus bertumbuh.
+            </p>
+            <p>
+              Melalui halaman ini, seluruh informasi mengenai profil, pengalaman organisasi, rekam jejak prestasi akademik dan non-akademik, hingga minat saya telah dikelompokkan secara rapi agar mudah Anda telusuri.
+            </p>
+
+            <!-- Stat highlights -->
+            <div class="stats-row">
+              <div class="stat-box">
+                <span class="stat-box__num" data-counter="5">5</span>
+                <span class="stat-box__label">Semester Juara 1 Akademik</span>
+              </div>
+              <div class="stat-box">
+                <span class="stat-box__num">24/25</span>
+                <span class="stat-box__label">Periode Pengurus OSIS</span>
+              </div>
+              <div class="stat-box">
+                <span class="stat-box__num" data-counter="3">3</span>
+                <span class="stat-box__label">Peran Kreatif di OSIS</span>
+              </div>
+              <div class="stat-box">
+                <span class="stat-box__num" data-counter="5">5</span>
+                <span class="stat-box__label">Kiprah Non-Akademik</span>
+              </div>
+            </div>
+          </div>
+
+          <!-- Quick Factual Data Card -->
+          <aside class="info-card reveal-up" aria-label="Ringkasan biodata singkat">
+            <div class="info-card__header">
+              <span class="info-card__pill">Ringkasan Data</span>
+              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true">
+                <path d="M12 2 14.5 9.5 22 12l-7.5 2.5L12 22l-2.5-7.5L2 12l7.5-2.5L12 2Z" />
+              </svg>
+            </div>
+            <dl class="info-list">
+              <div class="info-list__row">
+                <dt>Nama Lengkap</dt>
+                <dd>Farih Ulil Azam</dd>
+              </div>
+              <div class="info-list__row">
+                <dt>Jenjang / Kelas</dt>
+                <dd>Pelajar Kelas 9</dd>
+              </div>
+              <div class="info-list__row">
+                <dt>Sekolah</dt>
+                <dd>MTs Al-Maarif</dd>
+              </div>
+              <div class="info-list__row">
+                <dt>Organisasi</dt>
+                <dd>OSIS MTs Al-Maarif (2024/2025)</dd>
+              </div>
+              <div class="info-list__row">
+                <dt>Bidang Unggulan</dt>
+                <dd>Akademik, Kreatif &amp; Seni Qur’ani</dd>
+              </div>
+              <div class="info-list__row">
+                <dt>Karakter</dt>
+                <dd>Aktif, Kreatif &amp; Berprestasi</dd>
+              </div>
+            </dl>
+          </aside>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============================================================
+         02 / PENGALAMAN ORGANISASI — OSIS 2024/2025
+         ============================================================ -->
+    <section class="section" id="osis">
+      <div class="container">
+        <div class="section-header section-header--split reveal-up">
+          <div>
+            <span class="section-tag">02 / Pengalaman Organisasi</span>
+            <h2 class="section-title">Berkontribusi kreatif bersama OSIS MTs Al-Maarif.</h2>
+          </div>
+          <div class="period-badge">
+            <span class="period-badge__dot" aria-hidden="true"></span>
+            Periode 2024 / 2025
+          </div>
+        </div>
+
+        <div class="osis-showcase">
+          <div class="osis-media reveal-up">
+            <div class="osis-media__frame">
+              <img
+                src="assets/creative-desk.jpg"
+                alt="Meja kerja kreatif bernuansa hijau sage dengan kamera mirrorless, pena kaligrafi bambu, botol tinta, buku sketsa botani, dan daun eukaliptus"
+              />
+            </div>
+            <div class="osis-media__caption">
+              <span>Media &amp; Dokumentasi</span>
+              <p>OSIS MTs Al-Maarif · 2024/2025</p>
+            </div>
+          </div>
+
+          <div class="osis-roles reveal-up">
+            <p class="osis-roles__intro">
+              Selama menjadi bagian dari <strong>OSIS MTs Al-Maarif periode 2024/2025</strong>, saya dipercaya menjalankan tiga peran kreatif yang saling melengkapi untuk mendukung komunikasi visual dan dokumentasi sekolah.
+            </p>
+
+            <!-- Interactive role tabs powered by Motion -->
+            <div class="role-tabs" role="tablist" aria-label="Peran di OSIS">
+              <button type="button" class="role-tab is-active" role="tab" aria-selected="true" data-role="desainer">Desainer</button>
+              <button type="button" class="role-tab" role="tab" aria-selected="false" data-role="editor">Editor</button>
+              <button type="button" class="role-tab" role="tab" aria-selected="false" data-role="fotografer">Fotografer</button>
+            </div>
+
+            <div class="role-detail-card" id="roleDetailCard" role="tabpanel">
+              <div class="role-detail-card__icon" id="roleIcon" aria-hidden="true">
+                <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7">
+                  <path d="m12 19 7-7 3 3-7 7-3-3Z" />
+                  <path d="m18 13-1.5-7.5L2 2l3.5 14.5L13 18l5-5Z" />
+                  <path d="m2 2 7.586 7.586" />
+                  <circle cx="11" cy="11" r="2" />
+                </svg>
+              </div>
+              <div class="role-detail-card__body">
+                <span class="role-detail-card__eyebrow" id="roleEyebrow">Peran 01 · Komunikasi Visual</span>
+                <h3 id="roleTitle">Desainer Grafis OSIS</h3>
+                <p id="roleDesc">
+                  Merancang berbagai materi visual dan publikasi kegiatan sekolah dengan estetika rapi, komunikatif, dan mudah dipahami agar setiap informasi tersampaikan dengan menarik.
+                </p>
+                <ul class="role-detail-card__tags" id="roleTags">
+                  <li>Poster Kegiatan</li>
+                  <li>Publikasi Digital</li>
+                  <li>Tata Letak Visual</li>
+                </ul>
+              </div>
+            </div>
+
+            <!-- Clean static overview row so all 3 roles are immediately visible at a glance -->
+            <div class="role-mini-grid">
+              <button type="button" class="role-mini is-active" data-role-select="desainer">
+                <span class="role-mini__num">01</span>
+                <strong>Desainer</strong>
+                <span>Visual &amp; Publikasi</span>
+              </button>
+              <button type="button" class="role-mini" data-role-select="editor">
+                <span class="role-mini__num">02</span>
+                <strong>Editor</strong>
+                <span>Foto &amp; Video</span>
+              </button>
+              <button type="button" class="role-mini" data-role-select="fotografer">
+                <span class="role-mini__num">03</span>
+                <strong>Fotografer</strong>
+                <span>Dokumentasi Acara</span>
+              </button>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============================================================
+         03 / PRESTASI — AKADEMIK LEBIH DULU, TERPISAH RAPI
+         ============================================================ -->
+    <section class="section section--sage" id="prestasi">
+      <div class="container">
+        <div class="section-header section-header--split reveal-up">
+          <div>
+            <span class="section-tag">03 / Rekam Jejak Prestasi</span>
+            <h2 class="section-title">Capaian yang terklasifikasi rapi.</h2>
+            <p class="section-desc">
+              Prestasi dikelompokkan secara terpisah antara bidang <strong>Akademik</strong> (ditampilkan lebih dulu) dan <strong>Non-Akademik</strong> agar setiap pencapaian mudah dibaca.
+            </p>
+          </div>
+
+          <div class="filter-pills" role="group" aria-label="Filter kategori prestasi">
+            <button type="button" class="filter-pill is-active" data-filter="all">Semua (Terurut)</button>
+            <button type="button" class="filter-pill" data-filter="akademik">Akademik</button>
+            <button type="button" class="filter-pill" data-filter="non-akademik">Non-Akademik</button>
+          </div>
+        </div>
+
+        <!-- KATEGORI A: PRESTASI AKADEMIK (UTAMA / PERTAMA) -->
+        <div class="achievement-group" data-category-block="akademik">
+          <div class="group-heading reveal-up">
+            <div class="group-heading__left">
+              <span class="group-badge group-badge--academic">Kategori A · Utama</span>
+              <h3>Prestasi Akademik</h3>
+            </div>
+            <span class="group-count">3 Capaian</span>
+          </div>
+
+          <div class="academic-grid">
+            <article class="ach-card ach-card--featured reveal-up">
+              <div class="ach-card__top">
+                <span class="ach-chip ach-chip--gold">Peringkat 1</span>
+                <span class="ach-index">A-01</span>
+              </div>
+              <div class="ach-card__big-metric">5<span> Semester</span></div>
+              <h4>Juara 1 Selama 5 Semester</h4>
+              <p>Meraih dan mempertahankan peringkat pertama secara konsisten selama 5 semester di <strong>MTs Al-Maarif</strong>.</p>
+              <div class="ach-card__meta">
+                <span>MTs Al-Maarif</span>
+                <span>Akademik</span>
+              </div>
+            </article>
+
+            <article class="ach-card reveal-up">
+              <div class="ach-card__top">
+                <span class="ach-chip">Performa Belajar</span>
+                <span class="ach-index">A-02</span>
+              </div>
+              <div class="ach-card__icon" aria-hidden="true">
+                <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7">
+                  <path d="M3 3v18h18" />
+                  <path d="m19 9-5 5-4-4-3 3" />
+                </svg>
+              </div>
+              <h4>Capaian Nilai Akademik yang Tinggi</h4>
+              <p>Secara konsisten memperoleh nilai belajar yang tinggi sebagai hasil dari ketekunan dan manajemen waktu yang baik.</p>
+              <div class="ach-card__meta">
+                <span>Evaluasi Studi</span>
+                <span>Konsisten</span>
+              </div>
+            </article>
+
+            <article class="ach-card reveal-up">
+              <div class="ach-card__top">
+                <span class="ach-chip">Partisipasi</span>
+                <span class="ach-index">A-03</span>
+              </div>
+              <div class="ach-card__icon" aria-hidden="true">
+                <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7">
+                  <path d="M2 3h6a4 4 0 0 1 4 4v14a3 3 0 0 0-3-3H2z" />
+                  <path d="M22 3h-6a4 4 0 0 0-4 4v14a3 3 0 0 1 3-3h7z" />
+                </svg>
+              </div>
+              <h4>Aktif di Berbagai Mata Pelajaran</h4>
+              <p>Berpartisipasi aktif dalam diskusi kelas, penyelesaian tugas, serta kegiatan pembelajaran lintas mata pelajaran.</p>
+              <div class="ach-card__meta">
+                <span>Kegiatan Kelas</span>
+                <span>Aktif</span>
+              </div>
+            </article>
+          </div>
+        </div>
+
+        <!-- KATEGORI B: PRESTASI & KIPRAH NON-AKADEMIK -->
+        <div class="achievement-group" data-category-block="non-akademik">
+          <div class="group-heading reveal-up">
+            <div class="group-heading__left">
+              <span class="group-badge">Kategori B</span>
+              <h3>Prestasi &amp; Kiprah Non-Akademik</h3>
+            </div>
+            <span class="group-count">5 Pencapaian</span>
+          </div>
+
+          <div class="non-academic-list">
+            <article class="na-item reveal-up">
+              <div class="na-item__year">2024</div>
+              <div class="na-item__body">
+                <div class="na-item__badges">
+                  <span class="ach-chip ach-chip--gold">Juara 1</span>
+                  <span class="ach-chip ach-chip--subtle">Qiro’ah</span>
+                </div>
+                <h4>Juara 1 Lomba Qiro’ah</h4>
+                <p>MTQ Madrasah Diniyah Plus Nurul Huda</p>
+              </div>
+              <span class="na-item__num">B-01</span>
+            </article>
+
+            <article class="na-item reveal-up">
+              <div class="na-item__year">2024</div>
+              <div class="na-item__body">
+                <div class="na-item__badges">
+                  <span class="ach-chip">Wisuda</span>
+                  <span class="ach-chip ach-chip--subtle">Al-Qur’an</span>
+                </div>
+                <h4>Peserta Wisuda Binadzor</h4>
+                <p>MTQ Madrasah Diniyah Plus Nurul Huda</p>
+              </div>
+              <span class="na-item__num">B-02</span>
+            </article>
+
+            <article class="na-item reveal-up">
+              <div class="na-item__year">2025</div>
+              <div class="na-item__body">
+                <div class="na-item__badges">
+                  <span class="ach-chip ach-chip--gold">Juara 3</span>
+                  <span class="ach-chip ach-chip--subtle">Kaligrafi</span>
+                </div>
+                <h4>Juara 3 Lomba Kaligrafi</h4>
+                <p>MTQ Madrasah Diniyah Plus Nurul Huda</p>
+              </div>
+              <span class="na-item__num">B-03</span>
+            </article>
+
+            <article class="na-item reveal-up">
+              <div class="na-item__year">MTQ</div>
+              <div class="na-item__body">
+                <div class="na-item__badges">
+                  <span class="ach-chip">Peserta Lomba</span>
+                  <span class="ach-chip ach-chip--subtle">Public Speaking</span>
+                </div>
+                <h4>Peserta Lomba Syarhil Qur’an</h4>
+                <p>Madrasah Diniyah Plus Nurul Huda</p>
+              </div>
+              <span class="na-item__num">B-04</span>
+            </article>
+
+            <article class="na-item reveal-up">
+              <div class="na-item__year">Rutin</div>
+              <div class="na-item__body">
+                <div class="na-item__badges">
+                  <span class="ach-chip">Penampil</span>
+                  <span class="ach-chip ach-chip--subtle">Berbagai Acara</span>
+                </div>
+                <h4>Penampilan Qiro’ah di Berbagai Acara</h4>
+                <p>Dipercaya mengisi pembacaan Qiro’ah pada berbagai kegiatan dan acara keagamaan.</p>
+              </div>
+              <span class="na-item__num">B-05</span>
+            </article>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============================================================
+         04 / MINAT & FOKUS PENGEMBANGAN (KATA-KATA DIPERBAIKI)
+         ============================================================ -->
+    <section class="section section--surface" id="minat">
+      <div class="container">
+        <div class="interests-layout">
+          <div class="interests-intro reveal-up">
+            <span class="section-tag">04 / Minat &amp; Fokus</span>
+            <h2 class="section-title">Antusiasme dalam ilmu, nilai Qur’ani, dan kreativitas.</h2>
+            <p class="interests-intro__text">
+              Saya memiliki ketertarikan yang besar untuk terus berkembang secara seimbang di ranah <strong>akademik maupun non-akademik</strong>. Di samping menekuni pelajaran sekolah dengan sungguh-sungguh, saya juga mencurahkan minat pada bidang keagamaan seperti <strong>Tahfidz Al-Qur’an, qiro’ah, dan seni kaligrafi</strong>, serta mengasah kepekaan kreatif melalui desain visual, fotografi, dan penyuntingan konten.
+            </p>
+
+            <!-- Tasteful custom geometric SVG emblem -->
+            <div class="botanical-emblem" aria-hidden="true">
+              <svg viewBox="0 0 260 110" fill="none" class="botanical-emblem__svg">
+                <g stroke="currentColor" stroke-width="1" opacity="0.65">
+                  <circle cx="55" cy="55" r="38" />
+                  <rect x="28" y="28" width="54" height="54" transform="rotate(45 55 55)" />
+                  <rect x="28" y="28" width="54" height="54" />
+                  <circle cx="55" cy="55" r="6" fill="currentColor" opacity="0.4" />
+                </g>
+                <line x1="112" y1="55" x2="245" y2="55" stroke="currentColor" stroke-width="1" opacity="0.35" />
+                <circle cx="145" cy="55" r="3" fill="currentColor" opacity="0.55" />
+                <path d="M162 55c14-18 34-20 50-14-6 18-24 28-50 14Z" fill="currentColor" opacity="0.16" stroke="currentColor" stroke-width="1" />
+                <path d="M180 55c12 15 28 19 42 15-4-15-19-24-42-15Z" fill="currentColor" opacity="0.1" stroke="currentColor" stroke-width="1" />
+              </svg>
+            </div>
+          </div>
+
+          <div class="pillars-grid">
+            <article class="pillar-card reveal-up">
+              <span class="pillar-card__num">01</span>
+              <h3>Akademik &amp; Literasi</h3>
+              <p>Senang mendalami berbagai mata pelajaran sekolah, aktif berdiskusi, serta menjaga konsistensi belajar.</p>
+              <div class="pillar-tags">
+                <span>Pelajaran Sekolah</span>
+                <span>Berpikir Kritis</span>
+                <span>Pembelajaran Aktif</span>
+              </div>
+            </article>
+
+            <article class="pillar-card pillar-card--accent reveal-up">
+              <span class="pillar-card__num">02</span>
+              <h3>Tahfidz &amp; Seni Qur’ani</h3>
+              <p>Menaruh minat tinggi pada hafalan dan keindahan Al-Qur’an melalui pembiasaan Tahfidz, Qiro’ah, Kaligrafi, dan Syarhil Qur’an.</p>
+              <div class="pillar-tags">
+                <span>Tahfidz Al-Qur’an</span>
+                <span>Qiro’ah</span>
+                <span>Kaligrafi</span>
+                <span>Syarhil Qur’an</span>
+              </div>
+            </article>
+
+            <article class="pillar-card reveal-up">
+              <span class="pillar-card__num">03</span>
+              <h3>Kreativitas &amp; Media</h3>
+              <p>Menyalurkan imajinasi dan ketelitian visual lewat perancangan desain, penyuntingan konten, dan dokumentasi fotografi.</p>
+              <div class="pillar-tags">
+                <span>Desain Grafis</span>
+                <span>Editing</span>
+                <span>Fotografi</span>
+              </div>
+            </article>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============================================================
+         05 / KATA PENUTUP & MOTIVASI
+         ============================================================ -->
+    <section class="quote-section" id="penutup">
+      <div class="quote-section__pattern" aria-hidden="true"></div>
+      <div class="container quote-section__inner reveal-up">
+        <span class="section-tag section-tag--light">05 / Kata Penutup &amp; Motivasi</span>
+
+        <blockquote class="quote-block">
+          <p class="quote-block__text">
+            “Jika kamu tidak tahan terhadap penatnya belajar, maka kamu akan menanggung pahitnya kebodohan.”
+          </p>
+          <footer class="quote-block__author">
+            <span class="quote-block__line" aria-hidden="true"></span>
+            <cite>Imam Syafi’i</cite>
+            <span class="quote-block__line" aria-hidden="true"></span>
+          </footer>
+        </blockquote>
+
+        <p class="quote-section__closing">
+          Terima kasih telah meluangkan waktu untuk mengenal saya. Semoga setiap ikhtiar dalam menuntut ilmu, berkarya secara kreatif, dan dekat dengan Al-Qur’an senantiasa membawa manfaat bagi diri sendiri maupun sesama.
+        </p>
+      </div>
+    </section>
+
+    <!-- ============================================================
+         06 / KOMENTAR & SOSIAL MEDIA
+         ============================================================ -->
+    <section class="section" id="komentar">
+      <div class="container">
+        <div class="section-header reveal-up">
+          <span class="section-tag">06 / Interaksi &amp; Kontak</span>
+          <h2 class="section-title">Tinggalkan pesan atau sapa saya di sosial media.</h2>
+        </div>
+
+        <div class="connect-grid">
+          <!-- Interactive Comments Panel -->
+          <div class="comments-panel reveal-up">
+            <div class="comments-panel__head">
+              <div>
+                <h3>Ruang Komentar</h3>
+                <p>Bagikan pesan, kesan, doa, atau semangat untuk Farih Ulil Azam.</p>
+              </div>
+              <span class="comment-counter" id="commentCounter">1 Pesan</span>
+            </div>
+
+            <form class="comment-form" id="commentForm" novalidate>
+              <div class="form-row">
+                <label class="field">
+                  <span>Nama <abbr title="Wajib diisi">*</abbr></span>
+                  <input type="text" id="commentName" name="name" placeholder="Nama lengkap atau panggilan" maxlength="60" required />
+                </label>
+                <label class="field">
+                  <span>Peran / Asal <small>(opsional)</small></span>
+                  <input type="text" id="commentRole" name="role" placeholder="Mis. Teman, Guru, Pengunjung" maxlength="50" />
+                </label>
+              </div>
+
+              <label class="field">
+                <span>Pesan atau Komentar <abbr title="Wajib diisi">*</abbr></span>
+                <textarea id="commentMessage" name="message" rows="3" placeholder="Tulis pesan atau komentar Anda di sini..." maxlength="400" required></textarea>
+              </label>
+
+              <div class="comment-form__footer">
+                <span class="form-note" id="formNote">Komentar tersimpan secara lokal di browser Anda.</span>
+                <button type="submit" class="btn btn--primary">
+                  <span>Kirim Komentar</span>
+                  <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                    <path d="m22 2-7 20-4-9-9-4Z" />
+                    <path d="M22 2 11 13" />
+                  </svg>
+                </button>
+              </div>
+            </form>
+
+            <div class="comment-list" id="commentList" aria-live="polite">
+              <!-- Populated via JS -->
+            </div>
+          </div>
+
+          <!-- Social Media Panel -->
+          <aside class="social-panel reveal-up" id="sosial">
+            <div class="social-panel__head">
+              <h3>Akun Sosial Media</h3>
+              <p>Ikuti karya, aktivitas kreatif, dan keseharian saya melalui platform berikut:</p>
+            </div>
+
+            <div class="social-cards">
+              <!-- TikTok -->
+              <div class="social-card">
+                <a href="https://www.tiktok.com/@hirafazm_" target="_blank" rel="noopener noreferrer" class="social-card__main">
+                  <span class="social-card__icon" aria-hidden="true">
+                    <svg width="22" height="22" viewBox="0 0 24 24" fill="currentColor">
+                      <path d="M19.59 6.69a4.83 4.83 0 0 1-3.77-4.25V2h-3.45v13.67a2.89 2.89 0 0 1-2.88 2.5 2.89 2.89 0 0 1-2.89-2.89 2.89 2.89 0 0 1 2.89-2.89c.28 0 .54.04.79.1v-3.5a6.37 6.37 0 0 0-.79-.05A6.34 6.34 0 0 0 3.15 15a6.34 6.34 0 0 0 6.34 6.34 6.34 6.34 0 0 0 6.34-6.34V8.76a8.26 8.26 0 0 0 4.76 1.5V6.81a4.84 4.84 0 0 1-1-.12Z" />
+                    </svg>
+                  </span>
+                  <span class="social-card__info">
+                    <span class="social-card__platform">TikTok</span>
+                    <strong class="social-card__handle">@hirafazm_</strong>
+                  </span>
+                </a>
+                <button type="button" class="copy-btn" data-copy="hirafazm_" aria-label="Salin akun TikTok hirafazm_">Salin</button>
+              </div>
+
+              <!-- Instagram -->
+              <div class="social-card">
+                <a href="https://www.instagram.com/frhulzaam/" target="_blank" rel="noopener noreferrer" class="social-card__main">
+                  <span class="social-card__icon" aria-hidden="true">
+                    <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8">
+                      <rect x="2" y="2" width="20" height="20" rx="5" />
+                      <circle cx="12" cy="12" r="4" />
+                      <circle cx="17.5" cy="6.5" r="1" fill="currentColor" stroke="none" />
+                    </svg>
+                  </span>
+                  <span class="social-card__info">
+                    <span class="social-card__platform">Instagram</span>
+                    <strong class="social-card__handle">@frhulzaam</strong>
+                  </span>
+                </a>
+                <button type="button" class="copy-btn" data-copy="frhulzaam" aria-label="Salin akun Instagram frhulzaam">Salin</button>
+              </div>
+
+              <!-- LinkedIn -->
+              <div class="social-card">
+                <a href="https://www.linkedin.com/search/results/all/?keywords=Farih%20Ulil%20Azam" target="_blank" rel="noopener noreferrer" class="social-card__main">
+                  <span class="social-card__icon" aria-hidden="true">
+                    <svg width="22" height="22" viewBox="0 0 24 24" fill="currentColor">
+                      <path d="M19 3a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h14m-.5 15.5v-5.3a3.26 3.26 0 0 0-3.26-3.26c-.85 0-1.84.52-2.28 1.3v-1.11h-2.79v8.37h2.79v-4.93c0-.77.62-1.4 1.39-1.4a1.4 1.4 0 0 1 1.4 1.4v4.93h2.75M6.88 8.56a1.68 1.68 0 0 0 1.68-1.68c0-.93-.75-1.69-1.68-1.69a1.69 1.69 0 0 0-1.69 1.69c0 .93.76 1.68 1.69 1.68m1.39 9.94v-8.37H5.5v8.37h2.77Z" />
+                    </svg>
+                  </span>
+                  <span class="social-card__info">
+                    <span class="social-card__platform">LinkedIn</span>
+                    <strong class="social-card__handle">Farih Ulil Azam</strong>
+                  </span>
+                </a>
+                <button type="button" class="copy-btn" data-copy="Farih Ulil Azam" aria-label="Salin nama LinkedIn Farih Ulil Azam">Salin</button>
+              </div>
+            </div>
+
+            <div class="social-panel__footer-card">
+              <p>Senang berdiskusi tentang belajar, proyek desain kreatif, dokumentasi acara, maupun kegiatan seni Al-Qur’an.</p>
+            </div>
+          </aside>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- Footer -->
+  <footer class="site-footer">
+    <div class="container site-footer__inner">
+      <div class="site-footer__brand">
+        <span class="nav-brand__monogram" aria-hidden="true">F</span>
+        <div>
+          <strong>Farih Ulil Azam</strong>
+          <p>Pelajar Kelas 9 · MTs Al-Maarif</p>
+        </div>
+      </div>
+
+      <p class="site-footer__copy">© 2026 Farih Ulil Azam. Dirancang dengan sentuhan hijau pastel yang tenang.</p>
+
+      <button type="button" class="back-to-top" id="backToTop" aria-label="Kembali ke atas halaman">
+        <span>Ke Atas</span>
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <path d="m18 15-6-6-6 6" />
+        </svg>
+      </button>
+    </div>
+  </footer>
+
+  <!-- Toast feedback -->
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+  <!-- Libraries: Lenis, GSAP + ScrollTrigger, and Motion -->
+  <script src="https://cdn.jsdelivr.net/npm/lenis@1.3.11/dist/lenis.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/gsap@3.13.0/dist/gsap.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/gsap@3.13.0/dist/ScrollTrigger.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/motion@11.15.0/dist/motion.js"></script>
+
+  <!-- Application Script -->
+  <script src="app.js"></script>
+</body>
+</html>

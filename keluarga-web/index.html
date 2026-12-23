@@ -1,0 +1,1490 @@
+<!DOCTYPE html>
+<html lang="id" class="scroll-smooth">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#E9C9A6">
+  <title>Keluarga Nusantara — Rumah Kencana</title>
+
+  <!-- Google Fonts: Gloock (Display & Headline) & Figtree (UI & Body) -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Figtree:wght@400;500;600;700&family=Gloock&display=swap" rel="stylesheet">
+
+  <!-- Tailwind CSS -->
+  <script src="https://cdn.tailwindcss.com"></script>
+
+  <style>
+    /* ==========================================================================
+       SISTEM DESAIN WAYFARER — DESIGN TOKENS
+       ========================================================================== */
+    :root {
+      --primary: #1B1814;
+      --on-primary: #FFF4E6;
+      --secondary: #FFF4E6;
+      --on-secondary: #1B1814;
+      --tertiary: #A4461F;
+      --tertiary-light: #E9A779;
+      --surface: #F4EBDD;
+      --on-surface: #1B1814;
+      --on-surface-variant: #656058;
+      --surface-card: #FFF4E6;
+      --surface-night: #1D1814;
+      --surface-photo-card: #2A231D;
+      --on-night: #FFF4E6;
+      --on-night-variant: #C0B6AB;
+      --hairline: rgba(27, 24, 20, 0.12);
+      --hairline-on-dark: rgba(255, 244, 230, 0.16);
+      --sunrise: #E9C9A6;
+      --dusk: #2B2A4A;
+
+      /* Daylight stops */
+      --daylight-morning: #E7B98A;
+      --daylight-noon: #F1E7D6;
+      --daylight-afternoon: #CF8A57;
+      --daylight-night: #1D1814;
+
+      /* Fluid spacing */
+      --gutter: clamp(20px, 3.4vw, 48px);
+      --cell: clamp(14px, 1.6vw, 24px);
+      --section-y: clamp(96px, 11vw, 160px);
+      --ease: cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    /* Reset & Base */
+    *, *::before, *::after {
+      box-sizing: border-box;
+    }
+
+    html, body {
+      margin: 0;
+      padding: 0;
+      background-color: var(--surface);
+      color: var(--on-surface);
+      font-family: "Figtree", "Helvetica Neue", Arial, sans-serif;
+      font-size: 16px;
+      line-height: 1.55;
+      overflow-x: hidden;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    /* Tipografi Gloock — Hanya weight 400, tanpa bold/italic */
+    .font-display {
+      font-family: "Gloock", Georgia, serif;
+      font-weight: 400;
+      font-style: normal;
+      text-wrap: balance;
+    }
+
+    .tabular-nums {
+      font-variant-numeric: tabular-nums;
+    }
+
+    p {
+      text-wrap: pretty;
+    }
+
+    /* Double Focus Ring khas Wayfarer */
+    :focus-visible {
+      outline: 2px solid transparent;
+      box-shadow: 0 0 0 2px #FFF4E6, 0 0 0 4px #1B1814 !important;
+    }
+
+    /* ==========================================================================
+       ORNAMEN BINTANG EMPAT SUDUT (CLIP-PATH)
+       ========================================================================== */
+    .star-ornament {
+      display: inline-block;
+      flex-shrink: 0;
+      background-color: var(--tertiary);
+      clip-path: polygon(50% 0, 61% 39%, 100% 50%, 61% 61%, 50% 100%, 39% 61%, 0 50%, 39% 39%);
+    }
+    .star-label { width: 13px; height: 13px; }
+    .star-best { width: 8px; height: 8px; }
+    .star-dark { background-color: var(--tertiary-light); }
+    .star-marquee {
+      width: 0.3em;
+      height: 0.3em;
+      margin: 0 0.22em;
+      vertical-align: middle;
+      background-color: var(--tertiary);
+    }
+
+    /* ==========================================================================
+       HAIRLINE 4-COLUMN GRID OVERLAY
+       ========================================================================== */
+    .paper-section {
+      position: relative;
+      background-color: var(--surface);
+      padding-top: var(--section-y);
+      padding-bottom: var(--section-y);
+      padding-inline: var(--gutter);
+    }
+
+    .grid-rules {
+      position: absolute;
+      inset: 0 var(--gutter);
+      pointer-events: none;
+      display: grid;
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+      z-index: 0;
+    }
+    .grid-rules > div {
+      border-left: 1px solid var(--hairline);
+      height: 100%;
+    }
+    .grid-rules > div:last-child {
+      border-right: 1px solid var(--hairline);
+    }
+
+    .wayfarer-grid {
+      position: relative;
+      z-index: 1;
+      display: grid;
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+    }
+
+    .cell-pad {
+      padding: var(--cell);
+    }
+
+    @media (max-width: 719px) {
+      .grid-rules {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+      }
+      .grid-rules > div:nth-child(3),
+      .grid-rules > div:nth-child(4) {
+        display: none;
+      }
+      .wayfarer-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+      }
+    }
+
+    /* Section Head Pattern */
+    .section-head {
+      margin-bottom: clamp(48px, 6vw, 88px);
+    }
+    .section-label {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      font-size: 12px;
+      font-weight: 700;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      color: var(--on-surface);
+    }
+    .section-label b {
+      color: var(--tertiary);
+      font-weight: 700;
+    }
+    .section-label-dark {
+      color: var(--on-night);
+    }
+    .section-label-dark b {
+      color: var(--tertiary-light);
+    }
+
+    .headline-xl {
+      font-family: "Gloock", Georgia, serif;
+      font-weight: 400;
+      font-size: clamp(42px, 5.4vw, 90px);
+      line-height: 0.95;
+      letter-spacing: -0.025em;
+    }
+    .headline-lg {
+      font-family: "Gloock", Georgia, serif;
+      font-weight: 400;
+      font-size: clamp(36px, 4.4vw, 76px);
+      line-height: 0.95;
+      letter-spacing: -0.02em;
+    }
+    .headline-md {
+      font-family: "Gloock", Georgia, serif;
+      font-weight: 400;
+      font-size: clamp(30px, 3.2vw, 52px);
+      line-height: 1;
+      letter-spacing: -0.02em;
+    }
+    .headline-sm {
+      font-family: "Gloock", Georgia, serif;
+      font-weight: 400;
+      font-size: clamp(22px, 2vw, 28px);
+      line-height: 1.05;
+    }
+    .figure-lg {
+      font-family: "Gloock", Georgia, serif;
+      font-weight: 400;
+      font-size: clamp(40px, 4.4vw, 68px);
+      line-height: 0.9;
+      letter-spacing: -0.01em;
+    }
+    .figure-md {
+      font-family: "Gloock", Georgia, serif;
+      font-weight: 400;
+      font-size: clamp(24px, 2.2vw, 30px);
+      line-height: 1;
+    }
+    .label-md {
+      font-size: 12px;
+      font-weight: 700;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      line-height: 1.2;
+    }
+    .label-sm {
+      font-size: 11px;
+      font-weight: 700;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      line-height: 1.2;
+    }
+
+    /* ==========================================================================
+       KOMPONEN: TOMBOL, LINK-ARROW, KARTU, INPUT
+       ========================================================================== */
+    .btn-pill {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 10px;
+      height: 44px;
+      padding: 0 22px;
+      border-radius: 999px;
+      font-size: 15px;
+      font-weight: 600;
+      line-height: 1;
+      cursor: pointer;
+      border: none;
+      transition: transform 200ms var(--ease), background-color 200ms var(--ease);
+    }
+    .btn-pill:hover {
+      transform: translateY(-1px);
+    }
+    .btn-primary {
+      background-color: var(--primary);
+      color: var(--on-primary);
+    }
+    .btn-primary:hover {
+      background-color: #000000;
+    }
+    .btn-on-image {
+      background-color: var(--secondary);
+      color: var(--on-secondary);
+      box-shadow: 0 12px 30px rgba(60, 30, 10, 0.18);
+    }
+    .btn-on-image:hover {
+      background-color: #FFFFFF;
+    }
+
+    .link-arrow {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      font-size: 15px;
+      font-weight: 600;
+      color: inherit;
+      padding-bottom: 3px;
+      border-bottom: 1px solid currentColor;
+      transition: gap 200ms var(--ease);
+    }
+    .link-arrow:hover {
+      gap: 12px;
+    }
+
+    /* Header over hero */
+    .site-header {
+      position: absolute;
+      top: 0;
+      left: 0;
+      right: 0;
+      z-index: 40;
+      padding: 28px var(--gutter);
+      display: grid;
+      grid-template-columns: 1fr auto 1fr;
+      align-items: center;
+      gap: 16px;
+      background: linear-gradient(to bottom, rgba(30, 16, 8, 0.55) 0%, rgba(30, 16, 8, 0) 100%);
+    }
+    .header-nav-link {
+      color: var(--on-night);
+      font-size: 17px;
+      font-weight: 500;
+      text-shadow: 0 2px 16px rgba(20, 10, 4, 0.45);
+      text-underline-offset: 6px;
+      text-decoration-thickness: 1px;
+    }
+    .header-nav-link:hover {
+      text-decoration: underline;
+    }
+
+    /* Mobile Menu Panel */
+    .menu-panel {
+      background-color: var(--surface-card);
+      color: var(--on-secondary);
+      border-radius: 22px;
+      padding: 10px;
+      box-shadow: 0 22px 60px rgba(20, 10, 4, 0.22);
+    }
+    .menu-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 12px 16px;
+      border-radius: 12px;
+      font-size: 17px;
+      font-weight: 500;
+      color: var(--on-secondary);
+      transition: background-color 200ms var(--ease);
+    }
+    .menu-row:hover {
+      background-color: rgba(27, 24, 20, 0.06);
+    }
+
+    /* Hero */
+    .hero-section {
+      position: relative;
+      height: 100svh;
+      min-height: 600px;
+      width: 100%;
+      background-color: var(--sunrise);
+      overflow: hidden;
+      display: flex;
+      flex-direction: column;
+      justify-content: flex-end;
+    }
+    .hero-scrim {
+      position: relative;
+      background: radial-gradient(closest-side, rgba(30, 16, 8, 0.48), rgba(30, 16, 8, 0));
+      padding: 24px 36px;
+    }
+    .hero-display-word {
+      font-family: "Gloock", Georgia, serif;
+      font-weight: 400;
+      font-size: clamp(64px, 13.5vw, 240px);
+      line-height: 0.85;
+      letter-spacing: -0.02em;
+      color: var(--on-night);
+      text-shadow: 0 14px 40px rgba(20, 10, 4, 0.42);
+    }
+
+    /* Photo Card */
+    .card-photo {
+      position: relative;
+      border-radius: 6px;
+      overflow: hidden;
+      background-color: var(--surface-photo-card);
+      color: var(--on-night);
+    }
+    .card-photo img {
+      transition: transform 1200ms var(--ease);
+    }
+    .card-photo:hover img {
+      transform: scale(1.03);
+    }
+    .card-photo-band {
+      background-color: rgba(20, 12, 6, 0.34);
+      backdrop-filter: blur(12px);
+      -webkit-backdrop-filter: blur(12px);
+    }
+    .round-arrow-btn {
+      width: 52px;
+      height: 52px;
+      border-radius: 999px;
+      border: 1px solid rgba(255, 244, 230, 0.55);
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      color: var(--on-night);
+      transition: background-color 250ms var(--ease), color 250ms var(--ease), transform 250ms var(--ease);
+    }
+    .card-photo:hover .round-arrow-btn {
+      background-color: var(--on-night);
+      color: var(--primary);
+      transform: translateX(2px);
+    }
+
+    /* Info Card (Cream) */
+    .card-info {
+      background-color: var(--surface-card);
+      color: var(--on-secondary);
+      border-radius: 22px;
+      padding: 24px;
+    }
+
+    /* Panel Card (Booking / Guestbook) */
+    .card-panel {
+      background-color: var(--surface-card);
+      color: var(--on-surface);
+      border-radius: 22px;
+      padding: 28px;
+    }
+
+    /* Input Row Pill */
+    .input-row {
+      display: flex;
+      align-items: center;
+      height: 56px;
+      padding: 6px;
+      border-radius: 999px;
+      background-color: var(--surface);
+      box-shadow: inset 0 0 0 1px var(--hairline);
+      transition: box-shadow 200ms var(--ease);
+    }
+    .input-row:focus-within {
+      box-shadow: 0 0 0 2px #FFF4E6, 0 0 0 4px #1B1814;
+    }
+    .input-row input,
+    .input-row select {
+      width: 100%;
+      height: 44px;
+      padding: 0 14px;
+      background: transparent;
+      border: none;
+      outline: none;
+      font-family: "Figtree", sans-serif;
+      font-size: 15px;
+      font-weight: 500;
+      color: var(--on-surface);
+    }
+    .input-row-on-dark {
+      background-color: rgba(255, 244, 230, 0.08);
+      box-shadow: inset 0 0 0 1px rgba(255, 244, 230, 0.45);
+    }
+    .input-row-on-dark input {
+      color: var(--on-night);
+    }
+    .input-row-on-dark input::placeholder {
+      color: var(--on-night-variant);
+    }
+    .input-row-on-dark:focus-within {
+      box-shadow: 0 0 0 2px #1D1814, 0 0 0 4px #FFF4E6;
+    }
+
+    /* Data Board Tabs */
+    .tab-board-btn {
+      padding: 16px 12px;
+      text-align: left;
+      background: transparent;
+      border: none;
+      border-left: 1px solid var(--hairline);
+      cursor: pointer;
+      color: var(--on-surface);
+      transition: background-color 250ms var(--ease), color 250ms var(--ease);
+    }
+    .tab-board-btn:first-child {
+      border-left: none;
+    }
+    .tab-board-btn[aria-selected="true"] {
+      background-color: var(--primary);
+      color: var(--on-primary);
+    }
+    .tab-board-bar-track {
+      width: 24px;
+      height: 40px;
+      border-radius: 3px;
+      background-color: rgba(27, 24, 20, 0.08);
+      display: flex;
+      align-items: flex-end;
+      overflow: hidden;
+    }
+    .tab-board-btn[aria-selected="true"] .tab-board-bar-track {
+      background-color: rgba(255, 244, 230, 0.16);
+    }
+    .tab-board-bar-fill {
+      width: 100%;
+      border-radius: 3px;
+      background-color: rgba(27, 24, 20, 0.3);
+      transition: height 400ms var(--ease), background-color 250ms var(--ease);
+    }
+    .tab-board-btn[aria-selected="true"] .tab-board-bar-fill {
+      background-color: var(--tertiary-light);
+    }
+
+    /* Marquee Band */
+    .marquee-band {
+      border-top: 1px solid var(--hairline);
+      border-bottom: 1px solid var(--hairline);
+      background-color: var(--surface);
+      overflow: hidden;
+      padding: clamp(20px, 3vw, 40px) 0;
+      white-space: nowrap;
+    }
+    .marquee-track {
+      display: inline-block;
+      font-family: "Gloock", Georgia, serif;
+      font-weight: 400;
+      font-size: clamp(48px, 11vw, 150px);
+      line-height: 1;
+      letter-spacing: -0.02em;
+      color: var(--on-surface);
+      will-change: transform;
+    }
+
+    /* Daylight Section Transition */
+    .daylight-section {
+      background: linear-gradient(
+        180deg,
+        var(--daylight-morning) 0%,
+        var(--daylight-noon) 35%,
+        var(--daylight-afternoon) 70%,
+        var(--daylight-night) 100%
+      );
+      padding-top: var(--section-y);
+      padding-bottom: var(--section-y);
+      padding-inline: var(--gutter);
+    }
+
+    /* Swipe row on mobile */
+    .swipe-row {
+      display: flex;
+      overflow-x: auto;
+      scroll-snap-type: x mandatory;
+      scrollbar-width: none;
+    }
+    .swipe-row::-webkit-scrollbar {
+      display: none;
+    }
+
+    /* Modal transition */
+    .modal-backdrop {
+      background-color: rgba(27, 24, 20, 0.65);
+      backdrop-filter: blur(8px);
+      -webkit-backdrop-filter: blur(8px);
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after {
+        animation-duration: 0.01ms !important;
+        transition-duration: 0.01ms !important;
+        scroll-behavior: auto !important;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- ======================================================================
+       HEADER (Absolut di atas Hero)
+       ====================================================================== -->
+  <header class="site-header">
+    <!-- Kiri: Wordmark -->
+    <div>
+      <a href="#top" class="font-display text-[24px] max-[359px]:text-[20px] tracking-[-0.02em] text-[#FFF4E6]" style="text-shadow: 0 2px 16px rgba(20,10,4,0.45);">
+        Keluarga.
+      </a>
+    </div>
+
+    <!-- Tengah: Navigasi Desktop -->
+    <nav class="hidden lg:flex items-center gap-8" aria-label="Navigasi Utama">
+      <a href="#anggota" class="header-nav-link">Anggota</a>
+      <a href="#momen" class="header-nav-link">Momen</a>
+      <a href="#ritme" class="header-nav-link">Tradisi</a>
+      <a href="#buku-tamu" class="header-nav-link">Buku Tamu</a>
+    </nav>
+
+    <!-- Kanan: Tombol Aksi & Menu Mobile -->
+    <div class="flex items-center justify-end gap-2 sm:gap-3">
+      <!-- Tombol Menu Mobile -->
+      <button id="mobile-menu-btn" type="button" aria-label="Buka menu navigasi" aria-expanded="false"
+        class="lg:hidden w-11 h-11 rounded-full flex items-center justify-center text-[#1B1814] cursor-pointer"
+        style="background: rgba(255, 244, 230, 0.62); backdrop-filter: blur(10px); -webkit-backdrop-filter: blur(10px);">
+        <svg id="menu-icon-open" width="20" height="20" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+          <path d="M3 7h14M3 13h14"/>
+        </svg>
+        <svg id="menu-icon-close" class="hidden" width="20" height="20" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+          <path d="M5 5l10 10M15 5L5 15"/>
+        </svg>
+      </button>
+
+      <!-- Pill Utama -->
+      <a href="#buku-tamu" class="btn-pill btn-on-image text-sm sm:text-[15px] h-10 sm:h-11 px-4 sm:px-[22px] whitespace-nowrap">
+        Kirim Pesan
+      </a>
+    </div>
+
+    <!-- Mobile Menu Panel -->
+    <div id="mobile-menu-panel" class="hidden lg:hidden absolute top-[82px] right-[var(--gutter)] left-[18px] sm:left-auto sm:w-[280px] menu-panel z-50">
+      <a href="#anggota" class="menu-row">Anggota Keluarga</a>
+      <a href="#momen" class="menu-row">Momen &amp; Perjalanan</a>
+      <a href="#ritme" class="menu-row">Ritme Hari di Rumah</a>
+      <a href="#buku-tamu" class="menu-row">Buku Tamu</a>
+    </div>
+  </header>
+
+  <!-- ======================================================================
+       HERO FOTOGRAFIS (100svh)
+       ====================================================================== -->
+  <section id="top" class="hero-section">
+    <!-- Foto Latar Rumah Hangat Golden Hour -->
+    <img
+      src="https://images.unsplash.com/photo-1600585154340-be6161a56a0c?auto=format&fit=crop&w=1920&q=85"
+      alt="Rumah Kencana di cahaya senja hangat"
+      onerror="this.src='https://placehold.co/1920x1080/E9C9A6/1B1814?text=Rumah+Kencana'"
+      class="absolute inset-0 w-full h-full object-cover object-center"
+    >
+    <!-- Gradient lembut agar kontras terjaga -->
+    <div class="absolute inset-0" style="background: linear-gradient(180deg, rgba(20,12,6,0.22) 0%, rgba(20,12,6,0.08) 45%, rgba(20,12,6,0.68) 100%);"></div>
+
+    <!-- Kata Display Raksasa -->
+    <div class="relative z-10 px-[var(--gutter)] pb-8 sm:pb-12">
+      <div class="hero-scrim inline-block -ml-6 sm:-ml-9">
+        <div class="flex items-center gap-2.5 mb-3 sm:mb-4">
+          <span class="star-ornament star-label star-dark"></span>
+          <span class="label-md text-[#FFF4E6]" style="text-shadow: 0 2px 12px rgba(20,10,4,0.6);">Rumah Kencana · Palembang</span>
+        </div>
+        <h1 class="hero-display-word m-0">Keluarga</h1>
+        <p class="mt-4 max-w-[36ch] text-[17px] sm:text-[19px] font-medium text-[#FFF4E6] leading-snug" style="text-shadow: 0 2px 20px rgba(30,14,4,0.6);">
+          Empat jiwa yang tumbuh bersama di bawah satu atap hangat. Catatan sederhana tentang pulang, meja makan, dan waktu yang berjalan pelan.
+        </p>
+      </div>
+    </div>
+
+    <!-- Pita Kaca Gelap Fakta Ringkas (card-photo-band) -->
+    <div class="relative z-10 card-photo-band border-t border-[rgba(255,244,230,0.18)] w-full">
+      <div class="grid grid-cols-2 md:grid-cols-4">
+        <div class="px-[var(--gutter)] py-4 sm:py-5 border-b md:border-b-0 border-r border-[rgba(255,244,230,0.16)]">
+          <div class="label-sm text-[#FFF4E6]/70">ANGGOTA</div>
+          <div class="figure-md tabular-nums text-[#FFF4E6] mt-1">4</div>
+        </div>
+        <div class="px-[var(--gutter)] py-4 sm:py-5 border-b md:border-b-0 md:border-r border-[rgba(255,244,230,0.16)]">
+          <div class="label-sm text-[#FFF4E6]/70">RUMAH</div>
+          <div class="figure-md text-[#FFF4E6] mt-1">Palembang</div>
+        </div>
+        <div class="px-[var(--gutter)] py-4 sm:py-5 border-r border-[rgba(255,244,230,0.16)]">
+          <div class="label-sm text-[#FFF4E6]/70">GENERASI</div>
+          <div class="figure-md tabular-nums text-[#FFF4E6] mt-1">2</div>
+        </div>
+        <div class="px-[var(--gutter)] py-4 sm:py-5">
+          <div class="label-sm text-[#FFF4E6]/70">BERDIRI</div>
+          <div class="figure-md tabular-nums text-[#FFF4E6] mt-1">2004</div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ======================================================================
+       SEKSI 01 — ANGGOTA KELUARGA
+       ====================================================================== -->
+  <section id="anggota" class="paper-section">
+    <!-- 4-Column Hairline Rules -->
+    <div class="grid-rules" aria-hidden="true">
+      <div></div><div></div><div></div><div></div>
+    </div>
+
+    <!-- Section Head Pattern -->
+    <div class="wayfarer-grid section-head">
+      <div class="cell-pad col-span-2 md:col-span-4 lg:col-span-1">
+        <div class="section-label">
+          <span class="star-ornament star-label"></span>
+          <b>01</b>
+          <span>Anggota Keluarga</span>
+        </div>
+      </div>
+      <div class="cell-pad col-span-2 md:col-span-4 lg:col-span-2">
+        <h2 class="headline-xl m-0">Empat suara dalam satu rumah.</h2>
+      </div>
+      <div class="cell-pad col-span-2 md:col-span-4 lg:col-span-1 flex flex-col justify-end items-start gap-4">
+        <p class="text-[16px] text-[var(--on-surface-variant)] m-0 max-w-[34ch]">
+          Masing-masing membawa ritme dan cerita sendiri. Klik salah satu kartu untuk membaca profil singkatnya.
+        </p>
+        <a href="#momen" class="link-arrow">
+          Lihat momen bersama
+          <svg width="18" height="18" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M3.5 10h13M11 4.5l5.5 5.5-5.5 5.5"/>
+          </svg>
+        </a>
+      </div>
+    </div>
+
+    <!-- 4 Kartu Anggota Keluarga -->
+    <div class="wayfarer-grid gap-y-4">
+      <!-- Kartu 1: Ayah -->
+      <div class="cell-pad col-span-2 sm:col-span-1">
+        <button type="button" onclick="openProfileModal('ayah')" class="w-full text-left group cursor-pointer focus:outline-none">
+          <div class="card-photo aspect-[4/5] w-full relative">
+            <img
+              src="foto/bapak.jpg?auto=format&fit=crop&w=800&q=80"
+              alt="Boiran — Ayah"
+              onerror="this.src='https://placehold.co/800x1000/2A231D/FFF4E6?text=Boiran'"
+              class="w-full h-full object-cover object-top"
+            >
+            <div class="absolute inset-0" style="background: linear-gradient(180deg, rgba(20,12,6,0.12) 0%, rgba(20,12,6,0) 45%, rgba(20,12,6,0.82) 100%);"></div>
+            <div class="absolute top-4 left-4 label-sm text-[#FFF4E6]/90 card-photo-band px-3 py-1.5 rounded-full">
+              Ayah
+            </div>
+            <div class="absolute bottom-5 left-5 right-5">
+              <h3 class="headline-sm m-0 text-[#FFF4E6]">Boiran</h3>
+              <p class="text-[14px] text-[#FFF4E6]/80 mt-1 mb-0">Kepala Keluarga &amp; Arsitek</p>
+            </div>
+          </div>
+        </button>
+      </div>
+
+      <!-- Kartu 2: Ibu -->
+      <div class="cell-pad col-span-2 sm:col-span-1">
+        <button type="button" onclick="openProfileModal('ibu')" class="w-full text-left group cursor-pointer focus:outline-none">
+          <div class="card-photo aspect-[4/5] w-full relative">
+            <img
+              src="https://images.unsplash.com/photo-1544005313-94ddf0286df2?auto=format&fit=crop&w=800&q=80"
+              alt="Siti Aminah — Ibu"
+              onerror="this.src='https://placehold.co/800x1000/2A231D/FFF4E6?text=Siti+Aminah'"
+              class="w-full h-full object-cover object-top"
+            >
+            <div class="absolute inset-0" style="background: linear-gradient(180deg, rgba(20,12,6,0.12) 0%, rgba(20,12,6,0) 45%, rgba(20,12,6,0.82) 100%);"></div>
+            <div class="absolute top-4 left-4 label-sm text-[#FFF4E6]/90 card-photo-band px-3 py-1.5 rounded-full">
+              Ibu
+            </div>
+            <div class="absolute bottom-5 left-5 right-5">
+              <h3 class="headline-sm m-0 text-[#FFF4E6]">Siti Aminah</h3>
+              <p class="text-[14px] text-[#FFF4E6]/80 mt-1 mb-0">Penulis &amp; Pengelola Rumah</p>
+            </div>
+          </div>
+        </button>
+      </div>
+
+      <!-- Kartu 3: Kakak -->
+      <div class="cell-pad col-span-2 sm:col-span-1">
+        <button type="button" onclick="openProfileModal('kakak')" class="w-full text-left group cursor-pointer focus:outline-none">
+          <div class="card-photo aspect-[4/5] w-full relative">
+            <img
+              src="https://images.unsplash.com/photo-1500648767791-00dcc994a43e?auto=format&fit=crop&w=800&q=80"
+              alt="Raka Pratama — Kakak"
+              onerror="this.src='https://placehold.co/800x1000/2A231D/FFF4E6?text=Raka+Pratama'"
+              class="w-full h-full object-cover object-top"
+            >
+            <div class="absolute inset-0" style="background: linear-gradient(180deg, rgba(20,12,6,0.12) 0%, rgba(20,12,6,0) 45%, rgba(20,12,6,0.82) 100%);"></div>
+            <div class="absolute top-4 left-4 label-sm text-[#FFF4E6]/90 card-photo-band px-3 py-1.5 rounded-full">
+              Kakak
+            </div>
+            <div class="absolute bottom-5 left-5 right-5">
+              <h3 class="headline-sm m-0 text-[#FFF4E6]">Raka Pratama</h3>
+              <p class="text-[14px] text-[#FFF4E6]/80 mt-1 mb-0">Desainer Produk</p>
+            </div>
+          </div>
+        </button>
+      </div>
+
+      <!-- Kartu 4: Adik -->
+      <div class="cell-pad col-span-2 sm:col-span-1">
+        <button type="button" onclick="openProfileModal('adik')" class="w-full text-left group cursor-pointer focus:outline-none">
+          <div class="card-photo aspect-[4/5] w-full relative">
+            <img
+              src="https://images.unsplash.com/photo-1494790108377-be9c29b29330?auto=format&fit=crop&w=800&q=80"
+              alt="Nadia Kirana — Adik"
+              onerror="this.src='https://placehold.co/800x1000/2A231D/FFF4E6?text=Nadia+Kirana'"
+              class="w-full h-full object-cover object-top"
+            >
+            <div class="absolute inset-0" style="background: linear-gradient(180deg, rgba(20,12,6,0.12) 0%, rgba(20,12,6,0) 45%, rgba(20,12,6,0.82) 100%);"></div>
+            <div class="absolute top-4 left-4 label-sm text-[#FFF4E6]/90 card-photo-band px-3 py-1.5 rounded-full">
+              Adik
+            </div>
+            <div class="absolute bottom-5 left-5 right-5">
+              <h3 class="headline-sm m-0 text-[#FFF4E6]">Nadia Kirana</h3>
+              <p class="text-[14px] text-[#FFF4E6]/80 mt-1 mb-0">Mahasiswi &amp; Pianis</p>
+            </div>
+          </div>
+        </button>
+      </div>
+    </div>
+  </section>
+
+  <!-- ======================================================================
+       PITA MARQUEE DEKORATIF
+       ====================================================================== -->
+  <div class="marquee-band" aria-hidden="true">
+    <div id="marquee-track" class="marquee-track">
+      Empat suara<i class="star-ornament star-marquee"></i>Satu rumah<i class="star-ornament star-marquee"></i>Seribu cerita<i class="star-ornament star-marquee"></i>Empat suara<i class="star-ornament star-marquee"></i>Satu rumah<i class="star-ornament star-marquee"></i>Seribu cerita<i class="star-ornament star-marquee"></i>
+    </div>
+  </div>
+
+  <!-- ======================================================================
+       SEKSI 02 — MOMEN & PERJALANAN (DENGAN TAB-BOARD)
+       ====================================================================== -->
+  <section id="momen" class="paper-section">
+    <div class="grid-rules" aria-hidden="true">
+      <div></div><div></div><div></div><div></div>
+    </div>
+
+    <!-- Section Head -->
+    <div class="wayfarer-grid section-head">
+      <div class="cell-pad col-span-2 md:col-span-4 lg:col-span-1">
+        <div class="section-label">
+          <span class="star-ornament star-label"></span>
+          <b>02</b>
+          <span>Momen &amp; Perjalanan</span>
+        </div>
+      </div>
+      <div class="cell-pad col-span-2 md:col-span-4 lg:col-span-2">
+        <h2 class="headline-xl m-0">Jejak langkah sepanjang musim.</h2>
+      </div>
+      <div class="cell-pad col-span-2 md:col-span-4 lg:col-span-1 flex flex-col justify-end items-start gap-4">
+        <p class="text-[16px] text-[var(--on-surface-variant)] m-0 max-w-[34ch]">
+          Arsip kecil perjalanan dan perayaan sederhana yang kami simpan dari tahun ke tahun.
+        </p>
+      </div>
+    </div>
+
+    <!-- Tab-Board Filter -->
+    <div class="relative z-10 border-y border-[var(--hairline)] mb-12 grid grid-cols-3">
+      <button type="button" class="tab-board-btn" role="tab" aria-selected="true" onclick="filterMoments('semua', this)">
+        <div class="flex items-center justify-between mb-3">
+          <span class="label-sm tabular-nums">100%</span>
+          <span class="star-ornament star-best"></span>
+        </div>
+        <div class="tab-board-bar-track mb-3">
+          <div class="tab-board-bar-fill" style="height: 100%;"></div>
+        </div>
+        <div class="font-display text-[20px] sm:text-[24px]">Semua</div>
+        <div class="text-[13px] opacity-75 mt-1">3 Arsip Utama</div>
+      </button>
+
+      <button type="button" class="tab-board-btn" role="tab" aria-selected="false" onclick="filterMoments('perjalanan', this)">
+        <div class="flex items-center justify-between mb-3">
+          <span class="label-sm tabular-nums">66%</span>
+        </div>
+        <div class="tab-board-bar-track mb-3">
+          <div class="tab-board-bar-fill" style="height: 66%;"></div>
+        </div>
+        <div class="font-display text-[20px] sm:text-[24px]">Perjalanan</div>
+        <div class="text-[13px] opacity-75 mt-1">Luar Kota</div>
+      </button>
+
+      <button type="button" class="tab-board-btn" role="tab" aria-selected="false" onclick="filterMoments('tradisi', this)">
+        <div class="flex items-center justify-between mb-3">
+          <span class="label-sm tabular-nums">33%</span>
+        </div>
+        <div class="tab-board-bar-track mb-3">
+          <div class="tab-board-bar-fill" style="height: 33%;"></div>
+        </div>
+        <div class="font-display text-[20px] sm:text-[24px]">Tradisi</div>
+        <div class="text-[13px] opacity-75 mt-1">Di Rumah</div>
+      </button>
+    </div>
+
+    <!-- Deretan Kartu Foto Momen -->
+    <div class="relative z-10 flex flex-col gap-10">
+      <!-- Momen 001 -->
+      <article class="moment-item card-photo w-full min-h-[380px] sm:min-h-[460px] flex flex-col justify-between" data-category="perjalanan">
+        <img
+          src="https://images.unsplash.com/photo-1506744038136-46273834b3fb?auto=format&fit=crop&w=1600&q=80"
+          alt="Pagi di tepi danau pegunungan"
+          onerror="this.src='https://placehold.co/1600x800/2A231D/FFF4E6?text=Pagaralam+2025'"
+          class="absolute inset-0 w-full h-full object-cover"
+        >
+        <div class="absolute inset-0" style="background: linear-gradient(180deg, rgba(20,12,6,0.58) 0%, rgba(20,12,6,0.1) 50%, rgba(20,12,6,0.85) 100%);"></div>
+
+        <!-- Top Band -->
+        <div class="relative z-10 card-photo-band grid grid-cols-2 sm:grid-cols-4 border-b border-[rgba(255,244,230,0.2)]">
+          <div class="px-5 py-4 border-r border-[rgba(255,244,230,0.2)]">
+            <div class="label-sm text-[#FFF4E6]/70">ARSIP</div>
+            <div class="label-md mt-1">Nº 001</div>
+          </div>
+          <div class="px-5 py-4 sm:border-r border-[rgba(255,244,230,0.2)]">
+            <div class="label-sm text-[#FFF4E6]/70">LOKASI</div>
+            <div class="text-[15px] font-semibold mt-1">Pagaralam</div>
+          </div>
+          <div class="hidden sm:block px-5 py-4 border-r border-[rgba(255,244,230,0.2)]">
+            <div class="label-sm text-[#FFF4E6]/70">TAHUN</div>
+            <div class="text-[15px] font-semibold tabular-nums mt-1">2025</div>
+          </div>
+          <div class="hidden sm:block px-5 py-4">
+            <div class="label-sm text-[#FFF4E6]/70">KATEGORI</div>
+            <div class="text-[15px] font-semibold mt-1">Perjalanan</div>
+          </div>
+        </div>
+
+        <!-- Foot Band -->
+        <div class="relative z-10 p-6 sm:p-8 flex flex-col sm:flex-row sm:items-end justify-between gap-6">
+          <div class="max-w-[54ch]">
+            <h3 class="headline-lg m-0 text-[#FFF4E6]">Kabut pagi di kebun teh.</h3>
+            <p class="text-[16px] text-[#FFF4E6]/85 mt-3 mb-0">
+              Lima jam perjalanan darat dari Palembang menuju udara dingin 14°C. Ayah menyeduh kopi tubruk di teras vila sementara Nadia memotret matahari terbit.
+            </p>
+          </div>
+          <div class="round-arrow-btn shrink-0" aria-hidden="true">
+            <svg width="20" height="20" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M5.5 14.5l9-9M7.5 5.5h7v7"/>
+            </svg>
+          </div>
+        </div>
+      </article>
+
+      <!-- Momen 002 -->
+      <article class="moment-item card-photo w-full min-h-[380px] sm:min-h-[460px] flex flex-col justify-between" data-category="tradisi">
+        <img
+          src="https://images.unsplash.com/photo-1556910103-1c02745aae4d?auto=format&fit=crop&w=1600&q=80"
+          alt="Meja makan keluarga hangat"
+          onerror="this.src='https://placehold.co/1600x800/2A231D/FFF4E6?text=Lebaran+2026'"
+          class="absolute inset-0 w-full h-full object-cover"
+        >
+        <div class="absolute inset-0" style="background: linear-gradient(180deg, rgba(20,12,6,0.58) 0%, rgba(20,12,6,0.1) 50%, rgba(20,12,6,0.85) 100%);"></div>
+
+        <!-- Top Band -->
+        <div class="relative z-10 card-photo-band grid grid-cols-2 sm:grid-cols-4 border-b border-[rgba(255,244,230,0.2)]">
+          <div class="px-5 py-4 border-r border-[rgba(255,244,230,0.2)]">
+            <div class="label-sm text-[#FFF4E6]/70">ARSIP</div>
+            <div class="label-md mt-1">Nº 002</div>
+          </div>
+          <div class="px-5 py-4 sm:border-r border-[rgba(255,244,230,0.2)]">
+            <div class="label-sm text-[#FFF4E6]/70">LOKASI</div>
+            <div class="text-[15px] font-semibold mt-1">Rumah Kencana</div>
+          </div>
+          <div class="hidden sm:block px-5 py-4 border-r border-[rgba(255,244,230,0.2)]">
+            <div class="label-sm text-[#FFF4E6]/70">TAHUN</div>
+            <div class="text-[15px] font-semibold tabular-nums mt-1">2026</div>
+          </div>
+          <div class="hidden sm:block px-5 py-4">
+            <div class="label-sm text-[#FFF4E6]/70">KATEGORI</div>
+            <div class="text-[15px] font-semibold mt-1">Tradisi</div>
+          </div>
+        </div>
+
+        <!-- Foot Band -->
+        <div class="relative z-10 p-6 sm:p-8 flex flex-col sm:flex-row sm:items-end justify-between gap-6">
+          <div class="max-w-[54ch]">
+            <h3 class="headline-lg m-0 text-[#FFF4E6]">Aroma opor di meja panjang.</h3>
+            <p class="text-[16px] text-[#FFF4E6]/85 mt-3 mb-0">
+              Setiap tahun ibu membuka buku resep tulisan tangan tahun 2004. Tidak ada yang boleh terburu-buru di hari pertama.
+            </p>
+          </div>
+          <div class="round-arrow-btn shrink-0" aria-hidden="true">
+            <svg width="20" height="20" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M5.5 14.5l9-9M7.5 5.5h7v7"/>
+            </svg>
+          </div>
+        </div>
+      </article>
+
+      <!-- Momen 003 -->
+      <article class="moment-item card-photo w-full min-h-[380px] sm:min-h-[460px] flex flex-col justify-between" data-category="perjalanan">
+        <img
+          src="https://images.unsplash.com/photo-1507525428034-b723cf961d3e?auto=format&fit=crop&w=1600&q=80"
+          alt="Pantai tenang saat senja"
+          onerror="this.src='https://placehold.co/1600x800/2A231D/FFF4E6?text=Belitung+2024'"
+          class="absolute inset-0 w-full h-full object-cover"
+        >
+        <div class="absolute inset-0" style="background: linear-gradient(180deg, rgba(20,12,6,0.58) 0%, rgba(20,12,6,0.1) 50%, rgba(20,12,6,0.85) 100%);"></div>
+
+        <!-- Top Band -->
+        <div class="relative z-10 card-photo-band grid grid-cols-2 sm:grid-cols-4 border-b border-[rgba(255,244,230,0.2)]">
+          <div class="px-5 py-4 border-r border-[rgba(255,244,230,0.2)]">
+            <div class="label-sm text-[#FFF4E6]/70">ARSIP</div>
+            <div class="label-md mt-1">Nº 003</div>
+          </div>
+          <div class="px-5 py-4 sm:border-r border-[rgba(255,244,230,0.2)]">
+            <div class="label-sm text-[#FFF4E6]/70">LOKASI</div>
+            <div class="text-[15px] font-semibold mt-1">Belitung</div>
+          </div>
+          <div class="hidden sm:block px-5 py-4 border-r border-[rgba(255,244,230,0.2)]">
+            <div class="label-sm text-[#FFF4E6]/70">TAHUN</div>
+            <div class="text-[15px] font-semibold tabular-nums mt-1">2024</div>
+          </div>
+          <div class="hidden sm:block px-5 py-4">
+            <div class="label-sm text-[#FFF4E6]/70">KATEGORI</div>
+            <div class="text-[15px] font-semibold mt-1">Perjalanan</div>
+          </div>
+        </div>
+
+        <!-- Foot Band -->
+        <div class="relative z-10 p-6 sm:p-8 flex flex-col sm:flex-row sm:items-end justify-between gap-6">
+          <div class="max-w-[54ch]">
+            <h3 class="headline-lg m-0 text-[#FFF4E6]">Senja di balik batu granit.</h3>
+            <p class="text-[16px] text-[#FFF4E6]/85 mt-3 mb-0">
+              Raka menghabiskan dua rol film warna di pesisir barat. Liburan pertama kami sejak Nadia masuk perguruan tinggi.
+            </p>
+          </div>
+          <div class="round-arrow-btn shrink-0" aria-hidden="true">
+            <svg width="20" height="20" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M5.5 14.5l9-9M7.5 5.5h7v7"/>
+            </svg>
+          </div>
+        </div>
+      </article>
+    </div>
+  </section>
+
+  <!-- ======================================================================
+       SEKSI 03 — RITME HARI DI RUMAH (DAYLIGHT TRANSITION)
+       ====================================================================== -->
+  <section id="ritme" class="daylight-section text-[#1B1814]">
+    <div class="wayfarer-grid section-head">
+      <div class="cell-pad col-span-2 md:col-span-4 lg:col-span-1">
+        <div class="section-label">
+          <span class="star-ornament star-label"></span>
+          <b>03</b>
+          <span>Ritme Hari</span>
+        </div>
+      </div>
+      <div class="cell-pad col-span-2 md:col-span-4 lg:col-span-2">
+        <h2 class="headline-xl m-0">Dari pagi yang tenang ke malam yang hangat.</h2>
+      </div>
+      <div class="cell-pad col-span-2 md:col-span-4 lg:col-span-1 flex flex-col justify-end">
+        <p class="text-[16px] text-[#1B1814]/80 m-0 max-w-[34ch]">
+          Cahaya berpindah di ruang tamu kami mengikuti jam. Empat penanda waktu favorit semua orang.
+        </p>
+      </div>
+    </div>
+
+    <!-- Time Rail Bar -->
+    <div class="border-b border-[#1B1814]/20 pb-3 mb-10 flex items-center justify-between text-[12px] font-bold tracking-[0.14em] uppercase tabular-nums">
+      <span>06:00</span>
+      <span>12:30</span>
+      <span>17:00</span>
+      <span>20:30</span>
+    </div>
+
+    <!-- 4 Kartu Momen Daylight -->
+    <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6">
+      <!-- 06:00 -->
+      <div class="flex flex-col">
+        <div class="aspect-[4/5] rounded-[4px] overflow-hidden bg-[#2A231D] mb-4">
+          <img
+            src="https://images.unsplash.com/photo-1495474472287-4d71bcdd2085?auto=format&fit=crop&w=800&q=80"
+            alt="Kopi pagi di teras"
+            onerror="this.src='https://placehold.co/800x1000/E7B98A/1B1814?text=06:00'"
+            class="w-full h-full object-cover"
+          >
+        </div>
+        <div class="border-t border-[#1B1814]/20 pt-3 flex items-baseline gap-3">
+          <span class="figure-md tabular-nums">06:00</span>
+          <h3 class="text-[17px] font-semibold m-0">Kopi Pagi</h3>
+        </div>
+        <p class="text-[15px] text-[#1B1814]/80 mt-2 mb-0">
+          Dua cangkir kopi hitam diseduh ayah sambil membuka jendela kebun belakang.
+        </p>
+      </div>
+
+      <!-- 12:30 -->
+      <div class="flex flex-col">
+        <div class="aspect-[4/5] rounded-[4px] overflow-hidden bg-[#2A231D] mb-4">
+          <img
+            src="https://images.unsplash.com/photo-1547592180-85f173990554?auto=format&fit=crop&w=800&q=80"
+            alt="Makan siang di rumah"
+            onerror="this.src='https://placehold.co/800x1000/F1E7D6/1B1814?text=12:30'"
+            class="w-full h-full object-cover"
+          >
+        </div>
+        <div class="border-t border-[#1B1814]/20 pt-3 flex items-baseline gap-3">
+          <span class="figure-md tabular-nums">12:30</span>
+          <h3 class="text-[17px] font-semibold m-0">Makan Siang</h3>
+        </div>
+        <p class="text-[15px] text-[#1B1814]/80 mt-2 mb-0">
+          Meja makan kembali penuh. Cerita ringan tentang pekerjaan, kuliah, dan rencana akhir pekan.
+        </p>
+      </div>
+
+      <!-- 17:00 -->
+      <div class="flex flex-col text-[#FFF4E6]">
+        <div class="aspect-[4/5] rounded-[4px] overflow-hidden bg-[#2A231D] mb-4">
+          <img
+            src="https://images.unsplash.com/photo-1520523839897-bd0b52f945a0?auto=format&fit=crop&w=800&q=80"
+            alt="Piano di sore hari"
+            onerror="this.src='https://placehold.co/800x1000/CF8A57/FFF4E6?text=17:00'"
+            class="w-full h-full object-cover"
+          >
+        </div>
+        <div class="border-t border-[#FFF4E6]/30 pt-3 flex items-baseline gap-3">
+          <span class="figure-md tabular-nums">17:00</span>
+          <h3 class="text-[17px] font-semibold m-0">Sore di Teras</h3>
+        </div>
+        <p class="text-[15px] text-[#FFF4E6]/85 mt-2 mb-0">
+          Nada klasik dari piano Nadia mengalun keluar saat cahaya matahari mulai miring.
+        </p>
+      </div>
+
+      <!-- 20:30 -->
+      <div class="flex flex-col text-[#FFF4E6]">
+        <div class="aspect-[4/5] rounded-[4px] overflow-hidden bg-[#2A231D] mb-4">
+          <img
+            src="https://images.unsplash.com/photo-1513519245088-0e12902e5a38?auto=format&fit=crop&w=800&q=80"
+            alt="Lampu hangat ruang tamu malam"
+            onerror="this.src='https://placehold.co/800x1000/1D1814/FFF4E6?text=20:30'"
+            class="w-full h-full object-cover"
+          >
+        </div>
+        <div class="border-t border-[#FFF4E6]/30 pt-3 flex items-baseline gap-3">
+          <span class="figure-md tabular-nums">20:30</span>
+          <h3 class="text-[17px] font-semibold m-0">Cerita Malam</h3>
+        </div>
+        <p class="text-[15px] text-[#FFF4E6]/85 mt-2 mb-0">
+          Lampu kuning redup, teh hangat, dan tawa pelan sebelum menutup hari.
+        </p>
+      </div>
+    </div>
+  </section>
+
+  <!-- ======================================================================
+       SEKSI 04 — BUKU TAMU & PESAN KELUARGA
+       ====================================================================== -->
+  <section id="buku-tamu" class="paper-section">
+    <div class="grid-rules" aria-hidden="true">
+      <div></div><div></div><div></div><div></div>
+    </div>
+
+    <div class="wayfarer-grid gap-y-12 items-start">
+      <!-- Kolom 1-2: Penjelasan Hangat -->
+      <div class="cell-pad col-span-2 lg:col-span-2">
+        <div class="section-label mb-8">
+          <span class="star-ornament star-label"></span>
+          <b>04</b>
+          <span>Buku Tamu</span>
+        </div>
+        <h2 class="headline-xl m-0">Tinggalkan sebuah catatan.</h2>
+        <p class="text-[16px] text-[var(--on-surface-variant)] mt-6 max-w-[38ch]">
+          Untuk kerabat, sahabat, atau siapa saja yang pernah mampir ke meja makan Rumah Kencana. Pesan yang Anda kirim akan langsung tersimpan di daftar catatan keluarga di bawah ini.
+        </p>
+
+        <!-- Daftar Catatan Keluarga (Tersimpan Lokal di Sesi) -->
+        <div class="mt-12 border-t border-[var(--hairline)]" id="guestbook-list">
+          <div class="py-5 border-b border-[var(--hairline)]">
+            <div class="flex items-center justify-between gap-4">
+              <span class="text-[15px] font-semibold">Bude Ratna</span>
+              <span class="label-sm text-[var(--tertiary)]">Untuk Ibu</span>
+            </div>
+            <p class="text-[15px] text-[var(--on-surface-variant)] mt-2 mb-0">
+              Terima kasih untuk kiriman kue lapisnya minggu lalu. Sampai bertemu di akhir bulan!
+            </p>
+          </div>
+          <div class="py-5 border-b border-[var(--hairline)]">
+            <div class="flex items-center justify-between gap-4">
+              <span class="text-[15px] font-semibold">Dimas Wijaya</span>
+              <span class="label-sm text-[var(--tertiary)]">Untuk Raka</span>
+            </div>
+            <p class="text-[15px] text-[var(--on-surface-variant)] mt-2 mb-0">
+              Ditunggu hasil cuci film dari perjalanan Belitungnya, sangat inspiratif.
+            </p>
+          </div>
+        </div>
+      </div>
+
+      <!-- Kolom 3-4: Kartu Panel Form (Cream) -->
+      <div class="cell-pad col-span-2 lg:col-span-2">
+        <div class="card-panel">
+          <div class="flex items-start justify-between gap-4 mb-6 pb-5 border-b border-[var(--hairline)]">
+            <div>
+              <div class="label-md text-[var(--tertiary)]">Formulir Pesan</div>
+              <h3 class="headline-sm m-0 mt-1">Sapa Rumah Kencana</h3>
+            </div>
+            <span class="star-ornament star-label mt-1"></span>
+          </div>
+
+          <form id="guestbook-form" class="flex flex-col gap-5" novalidate>
+            <div>
+              <label for="gb-name" class="label-md block mb-2 text-[var(--on-surface)]">Nama Anda</label>
+              <div class="input-row">
+                <input id="gb-name" type="text" placeholder="Contoh: Tante Maya" required>
+              </div>
+            </div>
+
+            <div>
+              <label for="gb-to" class="label-md block mb-2 text-[var(--on-surface)]">Pesan untuk siapa</label>
+              <div class="input-row relative pr-4">
+                <select id="gb-to" class="appearance-none cursor-pointer">
+                  <option value="Semua Anggota">Semua Anggota</option>
+                  <option value="Ayah (Budi)">Ayah (Budi)</option>
+                  <option value="Ibu (Siti)">Ibu (Siti)</option>
+                  <option value="Kakak (Raka)">Kakak (Raka)</option>
+                  <option value="Adik (Nadia)">Adik (Nadia)</option>
+                </select>
+                <svg class="pointer-events-none shrink-0" width="18" height="18" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+                  <path d="M5 7.5l5 5 5-5"/>
+                </svg>
+              </div>
+            </div>
+
+            <div>
+              <label for="gb-note" class="label-md block mb-2 text-[var(--on-surface)]">Catatan</label>
+              <div class="input-row">
+                <input id="gb-note" type="text" placeholder="Tulis pesan hangat Anda..." required>
+              </div>
+            </div>
+
+            <div id="gb-status" role="status" class="text-[14px] text-[var(--tertiary)] hidden"></div>
+
+            <button type="submit" class="btn-pill btn-primary w-full mt-2">
+              Kirim Catatan
+              <svg width="18" height="18" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M3.5 10h13M11 4.5l5.5 5.5-5.5 5.5"/>
+              </svg>
+            </button>
+
+            <p class="text-[13px] text-[var(--on-surface-variant)] m-0 text-center">
+              Catatan akan langsung muncul di halaman ini untuk dibaca bersama.
+            </p>
+          </form>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ======================================================================
+       FOOTER MALAM (#1D1814)
+       ====================================================================== -->
+  <footer class="bg-[var(--surface-night)] text-[var(--on-night)] relative overflow-hidden">
+    <!-- Foto Senja yang Memudar ke Night -->
+    <div class="relative h-[42vh] min-h-[280px] flex items-end justify-center overflow-hidden">
+      <img
+        src="https://images.unsplash.com/photo-1506744038136-46273834b3fb?auto=format&fit=crop&w=1920&q=80"
+        alt="Senja di langit rumah"
+        onerror="this.src='https://placehold.co/1920x600/2B2A4A/FFF4E6?text=Senja'"
+        class="absolute inset-0 w-full h-full object-cover opacity-55"
+      >
+      <div class="absolute inset-0" style="background: linear-gradient(180deg, rgba(29,24,20,0.2) 0%, rgba(29,24,20,0.75) 68%, #1D1814 100%);"></div>
+      <div class="relative z-10 px-[var(--gutter)] w-full text-center">
+        <div class="font-display text-[clamp(56px,13vw,200px)] leading-[0.82] tracking-[-0.02em] text-[#FFF4E6]">
+          Keluarga
+        </div>
+      </div>
+    </div>
+
+    <!-- Grid Tautan Footer -->
+    <div class="px-[var(--gutter)] pt-14 pb-12">
+      <div class="grid grid-cols-2 lg:grid-cols-5 gap-8 lg:gap-10">
+        <!-- Brand -->
+        <div class="col-span-2 lg:col-span-1">
+          <div class="headline-sm text-[#FFF4E6]">Rumah Kencana</div>
+          <p class="text-[15px] text-[var(--on-night-variant)] mt-3 mb-0 max-w-[28ch]">
+            Arsip digital keluarga Nusantara di Palembang, sejak 2004.
+          </p>
+        </div>
+
+        <!-- Kolom 1 -->
+        <div>
+          <div class="label-md text-[var(--tertiary-light)] mb-4">Halaman</div>
+          <ul class="list-none p-0 m-0 flex flex-col gap-2.5 text-[15px] text-[var(--on-night-variant)]">
+            <li><a href="#anggota" class="hover:text-[#FFF4E6] transition-colors">Anggota Keluarga</a></li>
+            <li><a href="#momen" class="hover:text-[#FFF4E6] transition-colors">Momen &amp; Arsip</a></li>
+            <li><a href="#ritme" class="hover:text-[#FFF4E6] transition-colors">Ritme Hari</a></li>
+            <li><a href="#buku-tamu" class="hover:text-[#FFF4E6] transition-colors">Buku Tamu</a></li>
+          </ul>
+        </div>
+
+        <!-- Kolom 2 -->
+        <div>
+          <div class="label-md text-[var(--tertiary-light)] mb-4">Anggota</div>
+          <ul class="list-none p-0 m-0 flex flex-col gap-2.5 text-[15px] text-[var(--on-night-variant)]">
+            <li><button type="button" onclick="openProfileModal('ayah')" class="hover:text-[#FFF4E6] transition-colors cursor-pointer">Budi Santoso</button></li>
+            <li><button type="button" onclick="openProfileModal('ibu')" class="hover:text-[#FFF4E6] transition-colors cursor-pointer">Siti Aminah</button></li>
+            <li><button type="button" onclick="openProfileModal('kakak')" class="hover:text-[#FFF4E6] transition-colors cursor-pointer">Raka Pratama</button></li>
+            <li><button type="button" onclick="openProfileModal('adik')" class="hover:text-[#FFF4E6] transition-colors cursor-pointer">Nadia Kirana</button></li>
+          </ul>
+        </div>
+
+        <!-- Kolom 3 -->
+        <div class="col-span-2 lg:col-span-2">
+          <div class="headline-sm text-[#FFF4E6] mb-3">Kabar Musiman</div>
+          <form onsubmit="handleNewsletter(event)" class="input-row input-row-on-dark">
+            <input id="newsletter-email" type="email" placeholder="Masukkan alamat surel..." required>
+            <button type="submit" class="btn-pill btn-on-image shrink-0 h-11 px-5 text-[14px]">
+              Daftar
+            </button>
+          </form>
+          <p id="newsletter-status" class="text-[13px] text-[var(--tertiary-light)] mt-2 hidden"></p>
+        </div>
+      </div>
+
+      <!-- Baris Legal -->
+      <div class="mt-14 pt-6 border-t border-[var(--hairline-on-dark)] flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4 text-[14px] text-[var(--on-night-variant)]">
+        <div>&copy; 2026 Keluarga Nusantara · Rumah Kencana, Palembang.</div>
+        <a href="#top" class="inline-flex items-center gap-2 text-[#FFF4E6] font-semibold hover:gap-3 transition-all">
+          Kembali ke atas
+          <svg width="18" height="18" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" style="transform: rotate(-90deg);">
+            <path d="M3.5 10h13M11 4.5l5.5 5.5-5.5 5.5"/>
+          </svg>
+        </a>
+      </div>
+    </div>
+  </footer>
+
+  <!-- ======================================================================
+       MODAL PROFIL ANGGOTA KELUARGA (CREAM CARD)
+       ====================================================================== -->
+  <div id="profile-modal" class="hidden fixed inset-0 z-50 modal-backdrop flex items-center justify-center p-4" role="dialog" aria-modal="true" aria-labelledby="modal-name">
+    <div class="card-panel w-full max-w-[460px] relative shadow-[0_22px_60px_rgba(20,10,4,0.22)]">
+      <button type="button" onclick="closeProfileModal()" aria-label="Tutup profil"
+        class="absolute top-5 right-5 w-11 h-11 rounded-full border border-[var(--hairline)] flex items-center justify-center text-[var(--on-surface)] hover:bg-[var(--primary)] hover:text-[var(--on-primary)] transition-colors cursor-pointer">
+        <svg width="20" height="20" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+          <path d="M5 5l10 10M15 5L5 15"/>
+        </svg>
+      </button>
+
+      <div id="modal-role" class="label-md text-[var(--tertiary)] mb-2"></div>
+      <h3 id="modal-name" class="headline-md m-0 mb-2"></h3>
+      <div id="modal-title" class="text-[15px] font-medium text-[var(--on-surface-variant)] pb-5 mb-5 border-b border-[var(--hairline)]"></div>
+      <p id="modal-bio" class="text-[16px] leading-relaxed text-[var(--on-surface)] m-0"></p>
+      <div class="mt-6 pt-5 border-t border-[var(--hairline)] flex items-center justify-between">
+        <div>
+          <div class="label-sm text-[var(--on-surface-variant)]">WAKTU FAVORIT</div>
+          <div id="modal-time" class="figure-md mt-1"></div>
+        </div>
+        <button type="button" onclick="closeProfileModal()" class="btn-pill btn-primary">
+          Tutup
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- ======================================================================
+       JAVASCRIPT INTERAKTIVITAS
+       ====================================================================== -->
+  <script>
+    // 1. Data Profil Anggota Keluarga
+    const familyProfiles = {
+      ayah: {
+        role: "Ayah",
+        name: "Budi Santoso",
+        title: "Kepala Keluarga & Arsitek",
+        bio: "Menikmati ketenangan pagi dengan menyeduh kopi hitam dan merawat kebun belakang rumah. Baginya, rumah yang baik selalu memberi ruang untuk cahaya alami dan percakapan panjang.",
+        time: "06:00"
+      },
+      ibu: {
+        role: "Ibu",
+        name: "Siti Aminah",
+        title: "Penulis & Pengelola Rumah",
+        bio: "Penjaga resep keluarga dan kehangatan meja makan. Mengumpulkan cerita kecil sehari-hari dalam buku catatan linen yang diletakkan di sudut ruang tamu.",
+        time: "12:30"
+      },
+      kakak: {
+        role: "Kakak",
+        name: "Raka Pratama",
+        title: "Desainer Produk",
+        bio: "Sering pulang di akhir pekan membawa kamera film analog dan beberapa buku desain baru. Senang mendokumentasikan perjalanan keluarga dalam bingkai warna hangat.",
+        time: "16:30"
+      },
+      adik: {
+        role: "Adik",
+        name: "Nadia Kirana",
+        title: "Mahasiswi & Pianis",
+        bio: "Mengisi sore hari dengan alunan nada klasik di ruang tamu. Percaya bahwa musik lembut membuat suasana rumah terasa jauh lebih tenang.",
+        time: "17:00"
+      }
+    };
+
+    function openProfileModal(key) {
+      const data = familyProfiles[key];
+      if (!data) return;
+      document.getElementById('modal-role').textContent = data.role;
+      document.getElementById('modal-name').textContent = data.name;
+      document.getElementById('modal-title').textContent = data.title;
+      document.getElementById('modal-bio').textContent = data.bio;
+      document.getElementById('modal-time').textContent = data.time;
+      document.getElementById('profile-modal').classList.remove('hidden');
+      document.body.style.overflow = 'hidden';
+    }
+
+    function closeProfileModal() {
+      document.getElementById('profile-modal').classList.add('hidden');
+      document.body.style.overflow = '';
+    }
+
+    // Tutup modal saat klik area luar
+    document.getElementById('profile-modal').addEventListener('click', function (e) {
+      if (e.target === this) closeProfileModal();
+    });
+
+    // 2. Mobile Menu Toggle
+    const menuBtn = document.getElementById('mobile-menu-btn');
+    const menuPanel = document.getElementById('mobile-menu-panel');
+    const iconOpen = document.getElementById('menu-icon-open');
+    const iconClose = document.getElementById('menu-icon-close');
+
+    menuBtn.addEventListener('click', function () {
+      const isHidden = menuPanel.classList.contains('hidden');
+      menuPanel.classList.toggle('hidden');
+      iconOpen.classList.toggle('hidden', isHidden);
+      iconClose.classList.toggle('hidden', !isHidden);
+      menuBtn.setAttribute('aria-expanded', isHidden ? 'true' : 'false');
+    });
+
+    // Tutup menu mobile saat tautan diklik
+    menuPanel.querySelectorAll('a').forEach(link => {
+      link.addEventListener('click', () => {
+        menuPanel.classList.add('hidden');
+        iconOpen.classList.remove('hidden');
+        iconClose.classList.add('hidden');
+        menuBtn.setAttribute('aria-expanded', 'false');
+      });
+    });
+
+    // 3. Filter Tab-Board Momen
+    function filterMoments(category, btnEl) {
+      document.querySelectorAll('.tab-board-btn').forEach(btn => {
+        btn.setAttribute('aria-selected', 'false');
+      });
+      btnEl.setAttribute('aria-selected', 'true');
+
+      document.querySelectorAll('.moment-item').forEach(item => {
+        if (category === 'semua' || item.dataset.category === category) {
+          item.classList.remove('hidden');
+        } else {
+          item.classList.add('hidden');
+        }
+      });
+    }
+
+    // 4. Form Buku Tamu
+    document.getElementById('guestbook-form').addEventListener('submit', function (e) {
+      e.preventDefault();
+      const nameInput = document.getElementById('gb-name');
+      const toInput = document.getElementById('gb-to');
+      const noteInput = document.getElementById('gb-note');
+      const statusEl = document.getElementById('gb-status');
+
+      const name = nameInput.value.trim();
+      const to = toInput.value;
+      const note = noteInput.value.trim();
+
+      if (!name || !note) {
+        statusEl.textContent = 'Mohon lengkapi nama dan catatan Anda terlebih dahulu.';
+        statusEl.classList.remove('hidden');
+        return;
+      }
+
+      statusEl.classList.add('hidden');
+
+      const list = document.getElementById('guestbook-list');
+      const entry = document.createElement('div');
+      entry.className = 'py-5 border-b border-[var(--hairline)]';
+      entry.innerHTML = `
+        <div class="flex items-center justify-between gap-4">
+          <span class="text-[15px] font-semibold"></span>
+          <span class="label-sm text-[var(--tertiary)]"></span>
+        </div>
+        <p class="text-[15px] text-[var(--on-surface-variant)] mt-2 mb-0"></p>
+      `;
+      entry.querySelector('span.font-semibold').textContent = name;
+      entry.querySelector('span.label-sm').textContent = 'Untuk ' + to;
+      entry.querySelector('p').textContent = note;
+
+      list.prepend(entry);
+
+      nameInput.value = '';
+      noteInput.value = '';
+      statusEl.textContent = 'Terima kasih! Catatan Anda telah ditambahkan ke Buku Tamu.';
+      statusEl.classList.remove('hidden');
+    });
+
+    // 5. Newsletter Footer
+    function handleNewsletter(e) {
+      e.preventDefault();
+      const email = document.getElementById('newsletter-email');
+      const status = document.getElementById('newsletter-status');
+      if (email.value.trim()) {
+        status.textContent = 'Terima kasih telah mendaftar kabar musiman Rumah Kencana.';
+        status.classList.remove('hidden');
+        email.value = '';
+      }
+    }
+
+    // 6. Marquee Scroll Drift
+    const marqueeTrack = document.getElementById('marquee-track');
+    window.addEventListener('scroll', () => {
+      if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+      const offset = window.scrollY * -0.18;
+      marqueeTrack.style.transform = `translate3d(${offset}px, 0, 0)`;
+    }, { passive: true });
+  </script>
+</body>
+</html>

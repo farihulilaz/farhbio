@@ -608,7 +608,7 @@
     <div id="mobile-menu-panel" class="hidden lg:hidden absolute top-[82px] right-[var(--gutter)] left-[18px] sm:left-auto sm:w-[280px] menu-panel z-50">
       <a href="#anggota" class="menu-row">Anggota Keluarga</a>
       <a href="#momen" class="menu-row">Momen &amp; Perjalanan</a>
-      <a href="#ritme" class="menu-row">Ritme Hari di Rumah</a>
+      
       <a href="#buku-tamu" class="menu-row">Buku Tamu</a>
     </div>
   </header>
@@ -1004,9 +1004,7 @@
       </article>
     </div>
   </section>
-
- 
-  <!-- ======================================================================
+<!-- ======================================================================
        SEKSI 04 — BUKU TAMU & PESAN KELUARGA
        ====================================================================== -->
   <section id="buku-tamu" class="paper-section">
@@ -1016,14 +1014,28 @@
 
     <div class="wayfarer-grid gap-y-12 items-start">
       <!-- Kolom 1-2: Penjelasan Hangat -->
- 
+      <div class="cell-pad col-span-2 lg:col-span-2">
+        <div class="section-label mb-8">
+          <span class="star-ornament star-label"></span>
+          <b>04</b>
+          <span>Buku Tamu</span>
+        </div>
+        <h2 class="headline-xl m-0">Tinggalkan sebuah catatan.</h2>
+        <p class="text-[16px] text-[var(--on-surface-variant)] mt-6 max-w-[38ch]">
+          Untuk kerabat, sahabat, atau siapa saja yang pernah mampir ke meja makan Rumah Kencana. Pesan yang Anda kirim akan langsung tersimpan di daftar catatan keluarga di bawah ini.
+        </p>
+
+        <!-- Daftar Catatan Keluarga (Tersimpan Lokal di Sesi) -->
+        <div class="mt-12 border-t border-[var(--hairline)]" id="guestbook-list">
+      
+
       <!-- Kolom 3-4: Kartu Panel Form (Cream) -->
       <div class="cell-pad col-span-2 lg:col-span-2">
         <div class="card-panel">
           <div class="flex items-start justify-between gap-4 mb-6 pb-5 border-b border-[var(--hairline)]">
             <div>
               <div class="label-md text-[var(--tertiary)]">Formulir Pesan</div>
-              <h3 class="headline-sm m-0 mt-1">Sapa Keluarga Kami</h3>
+              <h3 class="headline-sm m-0 mt-1">Sapa Keluarga Boiran</h3>
             </div>
             <span class="star-ornament star-label mt-1"></span>
           </div>
@@ -1076,6 +1088,9 @@
       </div>
     </div>
   </section>
+
+ 
+
 
   <!-- ======================================================================
        FOOTER MALAM (#1D1814)
